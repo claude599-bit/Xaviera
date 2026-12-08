@@ -6,7 +6,9 @@ interface ArchitecturalMediaProps {
   alt: string;
   aspectClass?: string;
   className?: string;
+  imgClassName?: string;
   priority?: boolean;
+  zoomOnHover?: boolean;
   label?: string;
   sublabel?: string;
   sizes?: string;
@@ -27,7 +29,9 @@ export function ArchitecturalMedia({
   alt,
   aspectClass = 'aspect-[4/3]',
   className = '',
+  imgClassName = '',
   priority = false,
+  zoomOnHover = true,
   label,
   sublabel,
   sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
@@ -41,7 +45,11 @@ export function ArchitecturalMedia({
 
   if (showImage) {
     return (
-      <div className={`relative overflow-hidden bg-[#EFEAE1] ${aspectClass} ${className}`}>
+      <div
+        className={`relative overflow-hidden bg-[#EFEAE1] ${
+          zoomOnHover ? 'media-zoom-hover' : ''
+        } ${aspectClass} ${className}`}
+      >
         <img
           src={src}
           srcSet={srcSet}
@@ -54,12 +62,12 @@ export function ArchitecturalMedia({
           decoding={priority ? 'sync' : 'async'}
           onLoad={() => setLoaded(true)}
           onError={() => setHasError(true)}
-          className={`w-full h-full object-cover transition-all duration-700 ease-out ${
-            loaded ? 'opacity-100 scale-100' : 'opacity-90 scale-[1.01]'
-          }`}
+          className={`w-full h-full object-cover transition-opacity duration-700 ease-out ${
+            loaded ? 'opacity-100' : 'opacity-90'
+          } ${imgClassName}`}
         />
         {demoCaption && (
-          <span className="absolute bottom-2.5 left-2.5 bg-[#1E1B18]/80 text-[#FAF7F2] px-2.5 py-1 text-[10px] font-medium tracking-wide pointer-events-none">
+          <span className="absolute bottom-2.5 left-2.5 bg-[#14110F]/80 text-[#FAF7F2] px-2.5 py-1 text-[10px] font-medium tracking-wide pointer-events-none">
             {demoCaption}
           </span>
         )}

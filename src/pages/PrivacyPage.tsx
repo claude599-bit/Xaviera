@@ -1,4 +1,5 @@
 import { useHotel } from '../context/HotelContext';
+import { SplitTextReveal } from '../components/CinematicPrimitives';
 import { SeoHead } from '../components/SeoHead';
 
 export function PrivacyPage() {
@@ -13,17 +14,20 @@ export function PrivacyPage() {
         canonicalPath="/confidentialite"
       />
 
-      <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-8">
-        <div className="border-b border-black/10 pb-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#DE9433] mb-2">
+      <div className="max-w-[980px] 2xl:max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-20 space-y-6 sm:space-y-8">
+        <div className="border-b border-black/10 pb-6 sm:pb-8">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#870B0B] mb-2.5 sm:mb-3">
             Protection des données
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E1B18]">
-            {pageContent?.title || 'Politique de confidentialité'}
-          </h1>
+          <SplitTextReveal
+            text={pageContent?.title || 'Politique de confidentialité'}
+            as="h1"
+            immediate
+            className="font-display text-[clamp(2rem,4.5vw,3.15rem)] font-semibold text-[#1E1B18] leading-[1.08]"
+          />
         </div>
 
-        <div className="bg-white border border-black/10 p-8 space-y-6 text-sm text-[#2B2622] leading-relaxed">
+        <div className="bg-white border border-black/10 p-5 sm:p-8 space-y-6 text-sm text-[#2B2622] leading-relaxed">
           {pageContent?.body ? (
             <div className="whitespace-pre-line">{pageContent.body}</div>
           ) : (
@@ -72,18 +76,18 @@ export function PrivacyPage() {
                   : 'En attente de choix'}
               </strong>
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => setCookieConsent('essential')}
-                className="px-4 py-2 text-xs font-semibold border border-black/20 hover:border-[#1E1B18] cursor-pointer"
+                className="min-h-[44px] px-4 py-2.5 text-xs font-semibold border border-black/20 hover:border-[#1E1B18] cursor-pointer"
               >
                 Essentiels uniquement
               </button>
               <button
                 type="button"
                 onClick={() => setCookieConsent('accepted')}
-                className="px-4 py-2 text-xs font-semibold bg-[#870B0B] text-white hover:bg-[#620606] cursor-pointer"
+                className="min-h-[44px] px-4 py-2.5 text-xs font-semibold bg-[#870B0B] text-white hover:bg-[#620606] cursor-pointer"
               >
                 Accepter la mesure d’audience
               </button>

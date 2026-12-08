@@ -6,6 +6,7 @@ import { useHotel } from '../context/HotelContext';
 import { DEMO_SERVICE_TAG } from '../lib/constants';
 import { OfferItem } from '../types/hotel';
 import { ArchitecturalMedia } from '../components/ArchitecturalMedia';
+import { SplitTextReveal } from '../components/CinematicPrimitives';
 import { SeoHead } from '../components/SeoHead';
 
 export function OffersPage() {
@@ -56,15 +57,18 @@ export function OffersPage() {
         canonicalPath="/offres"
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="max-w-2xl mb-8 border-b border-black/10 pb-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#DE9433] mb-2">
+      <div className="max-w-[1360px] 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-20">
+        <div className="max-w-2xl mb-8 sm:mb-10 border-b border-black/10 pb-8 sm:pb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#870B0B] mb-3">
             Vie de l’établissement
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E1B18] mb-3">
-            Offres & Journal de l’hôtel
-          </h1>
-          <p className="text-sm sm:text-base text-[#5C554E]">
+          <SplitTextReveal
+            text="Offres & Journal de l’hôtel"
+            as="h1"
+            immediate
+            className="font-display text-[clamp(2rem,4.5vw,3.75rem)] font-semibold text-[#1E1B18] leading-[1.06] mb-4"
+          />
+          <p className="text-sm sm:text-base text-[#5C554E] leading-relaxed">
             {isDemoMode
               ? 'Forfaits de démonstration et articles éditoriaux destinés à présenter la future ligne éditoriale de Xaviera Hôtel.'
               : 'Forfaits datés et informations publiées par la direction.'}
@@ -72,11 +76,11 @@ export function OffersPage() {
         </div>
 
         {allOffersAndNews.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 mb-8">
+          <div className="flex flex-wrap items-center gap-2 mb-8 sm:mb-10">
             <button
               type="button"
               onClick={() => setTab('all')}
-              className={`px-4 py-2 text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+              className={`min-h-[42px] px-4 py-2 text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                 tab === 'all'
                   ? 'bg-[#870B0B] text-white border-[#870B0B]'
                   : 'bg-white text-[#1E1B18] border-black/15 hover:border-[#870B0B]'
@@ -87,7 +91,7 @@ export function OffersPage() {
             <button
               type="button"
               onClick={() => setTab('offer')}
-              className={`px-4 py-2 text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+              className={`min-h-[42px] px-4 py-2 text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                 tab === 'offer'
                   ? 'bg-[#870B0B] text-white border-[#870B0B]'
                   : 'bg-white text-[#1E1B18] border-black/15 hover:border-[#870B0B]'
@@ -98,7 +102,7 @@ export function OffersPage() {
             <button
               type="button"
               onClick={() => setTab('news')}
-              className={`px-4 py-2 text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+              className={`min-h-[42px] px-4 py-2 text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                 tab === 'news'
                   ? 'bg-[#870B0B] text-white border-[#870B0B]'
                   : 'bg-white text-[#1E1B18] border-black/15 hover:border-[#870B0B]'
@@ -110,23 +114,24 @@ export function OffersPage() {
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-9">
             {[1, 2].map((n) => (
-              <div key={n} className="h-72 bg-white border border-black/10 animate-pulse" />
+              <div key={n} className="h-80 bg-white border border-black/10 animate-pulse" />
             ))}
           </div>
         ) : displayedItems.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-9">
             {displayedItems.map((item, idx) => {
               const isNews = item.kind === 'news';
               const isItemDemo = Boolean(item.isDemo || isDemoMode);
               return (
                 <motion.article
                   key={item.id}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.28, delay: Math.min(idx * 0.04, 0.2) }}
-                  className="bg-white border border-black/10 flex flex-col justify-between"
+                  transition={{ duration: 0.32, delay: Math.min(idx * 0.05, 0.25) }}
+                  data-cursor={isNews ? 'Lire' : 'Réserver'}
+                  className="bg-white border border-black/10 flex flex-col justify-between group hover:border-[#870B0B]/40 transition-colors"
                 >
                   <div>
                     <ArchitecturalMedia
@@ -135,8 +140,9 @@ export function OffersPage() {
                       aspectClass="aspect-[16/9]"
                       label={item.title}
                       demoCaption={isItemDemo ? 'Visuel de démonstration' : undefined}
+                      sizes="(max-width: 768px) 100vw, 48vw"
                     />
-                    <div className="p-6 space-y-3">
+                    <div className="p-5 sm:p-7 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span
                           className={`font-bold uppercase tracking-wider inline-flex items-center gap-1.5 ${
@@ -157,10 +163,12 @@ export function OffersPage() {
                         ) : null}
                       </div>
 
-                      <h2 className="text-xl font-bold text-[#1E1B18]">{item.title}</h2>
+                      <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E1B18] group-hover:text-[#870B0B] transition-colors">
+                        {item.title}
+                      </h2>
                       <p className="text-sm text-[#3D3732] leading-relaxed">{item.summary}</p>
                       {item.conditions && (
-                        <p className="text-xs text-[#5C554E] leading-relaxed pt-2 border-t border-black/5">
+                        <p className="text-xs text-[#5C554E] leading-relaxed pt-3 border-t border-black/10">
                           {item.conditions}
                         </p>
                       )}
@@ -171,12 +179,12 @@ export function OffersPage() {
                       )}
                     </div>
                   </div>
-                  <div className="px-6 py-4 bg-[#FAF7F2] border-t border-black/10 flex items-center justify-between">
+                  <div className="px-5 sm:px-7 py-4 bg-[#FAF7F2] border-t border-black/10 flex items-center justify-between">
                     {isNews ? (
                       <button
                         type="button"
                         onClick={() => setActiveArticle(item)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#870B0B] hover:underline cursor-pointer"
+                        className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#870B0B] hover:underline cursor-pointer"
                       >
                         Lire l’article complet
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -184,7 +192,7 @@ export function OffersPage() {
                     ) : (
                       <Link
                         to="/reservation"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#870B0B] hover:underline"
+                        className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#870B0B] hover:underline"
                       >
                         Demander un séjour avec cette offre
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -215,13 +223,13 @@ export function OffersPage() {
             role="dialog"
             aria-modal="true"
             aria-label={activeArticle.title}
-            className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3 sm:p-6"
           >
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              className="bg-white border border-black/15 max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl"
+              className="bg-white border border-black/15 max-w-2xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl"
             >
               {activeArticle.imageUrl && (
                 <ArchitecturalMedia
@@ -233,14 +241,14 @@ export function OffersPage() {
                   }
                 />
               )}
-              <div className="p-6 sm:p-8 space-y-4">
+              <div className="p-5 sm:p-8 space-y-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#DE9433] mb-1">
                       {activeArticle.category || 'Journal'}
                       {activeArticle.publishedAt ? ` · ${activeArticle.publishedAt}` : ''}
                     </p>
-                    <h2 className="text-2xl font-extrabold text-[#1E1B18]">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E1B18]">
                       {activeArticle.title}
                     </h2>
                   </div>
@@ -248,7 +256,7 @@ export function OffersPage() {
                     type="button"
                     onClick={() => setActiveArticle(null)}
                     aria-label="Fermer l’article"
-                    className="p-2 border border-black/15 text-[#1E1B18] hover:border-[#870B0B] hover:text-[#870B0B] cursor-pointer shrink-0"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center border border-black/15 text-[#1E1B18] hover:border-[#870B0B] hover:text-[#870B0B] cursor-pointer shrink-0"
                   >
                     <X className="w-4 h-4" />
                   </button>

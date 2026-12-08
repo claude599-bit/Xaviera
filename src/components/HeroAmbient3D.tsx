@@ -35,16 +35,22 @@ function createSoftParticleTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function createContactShadowTexture(): THREE.CanvasTexture {
+function createContactShadowTexture(darkTheme: boolean): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 128;
   canvas.height = 128;
   const ctx = canvas.getContext('2d');
   if (ctx) {
     const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
-    grad.addColorStop(0, 'rgba(30, 27, 24, 0.24)');
-    grad.addColorStop(0.55, 'rgba(30, 27, 24, 0.08)');
-    grad.addColorStop(1, 'rgba(30, 27, 24, 0)');
+    if (darkTheme) {
+      grad.addColorStop(0, 'rgba(222, 148, 51, 0.16)');
+      grad.addColorStop(0.55, 'rgba(222, 148, 51, 0.05)');
+      grad.addColorStop(1, 'rgba(20, 17, 15, 0)');
+    } else {
+      grad.addColorStop(0, 'rgba(30, 27, 24, 0.24)');
+      grad.addColorStop(0.55, 'rgba(30, 27, 24, 0.08)');
+      grad.addColorStop(1, 'rgba(30, 27, 24, 0)');
+    }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 128, 128);
   }
@@ -80,75 +86,109 @@ function createChamferedRibbonGeometry(): THREE.ExtrudeGeometry {
   return geom;
 }
 
-export function HeroAmbient2DFallback() {
+export function HeroAmbient2DFallback({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
+  const isDark = theme === 'dark';
   return (
     <div
       aria-hidden="true"
-      className="relative w-full h-full min-h-[340px] flex flex-col items-center justify-center bg-[#FAF7F2] border border-black/10 overflow-hidden p-6"
+      className={`relative w-full h-full min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center overflow-hidden p-5 sm:p-6 ${
+        isDark
+          ? 'bg-[#14110F] border border-white/10'
+          : 'bg-[#FAF7F2] border border-black/10'
+      }`}
     >
-      <svg viewBox="0 0 420 420" className="w-full h-full max-w-[360px] opacity-90">
+      <svg viewBox="0 0 420 420" className="w-full h-full max-w-[260px] sm:max-w-[340px] opacity-90">
         <defs>
-          <radialGradient id="xav-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#DE9433" stopOpacity="0.22" />
-            <stop offset="65%" stopColor="#870B0B" stopOpacity="0.06" />
-            <stop offset="100%" stopColor="#FAF7F2" stopOpacity="0" />
+          <radialGradient id={`xav-glow-${theme}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#DE9433" stopOpacity="0.28" />
+            <stop offset="65%" stopColor="#870B0B" stopOpacity="0.1" />
+            <stop offset="100%" stopColor={isDark ? '#14110F' : '#FAF7F2'} stopOpacity="0" />
           </radialGradient>
         </defs>
-        <circle cx="210" cy="210" r="185" fill="url(#xav-glow)" />
+        <circle cx="210" cy="210" r="185" fill={`url(#xav-glow-${theme})`} />
         <ellipse cx="210" cy="210" rx="145" ry="62" transform="rotate(-24 210 210)" fill="none" stroke="#DE9433" strokeWidth="1.2" strokeOpacity="0.55" />
-        <ellipse cx="210" cy="210" rx="145" ry="62" transform="rotate(24 210 210)" fill="none" stroke="#870B0B" strokeWidth="0.9" strokeOpacity="0.25" />
-        <line x1="78" y1="78" x2="342" y2="342" stroke="#870B0B" strokeWidth="14" strokeOpacity="0.88" strokeLinecap="square" />
-        <line x1="342" y1="78" x2="78" y2="342" stroke="#870B0B" strokeWidth="14" strokeOpacity="0.88" strokeLinecap="square" />
+        <ellipse cx="210" cy="210" rx="145" ry="62" transform="rotate(24 210 210)" fill="none" stroke="#870B0B" strokeWidth="0.9" strokeOpacity={isDark ? '0.45' : '0.25'} />
+        <line x1="78" y1="78" x2="342" y2="342" stroke="#870B0B" strokeWidth="14" strokeOpacity="0.92" strokeLinecap="square" />
+        <line x1="342" y1="78" x2="78" y2="342" stroke="#870B0B" strokeWidth="14" strokeOpacity="0.92" strokeLinecap="square" />
         <polygon
           points="210,128 268,210 210,292 152,210"
-          fill="#FAF7F2"
-          fillOpacity="0.92"
+          fill={isDark ? '#1A1715' : '#FAF7F2'}
+          fillOpacity="0.94"
           stroke="#DE9433"
           strokeWidth="2"
         />
         <polygon
           points="210,156 244,210 210,264 176,210"
           fill="#DE9433"
-          fillOpacity="0.85"
+          fillOpacity="0.88"
         />
       </svg>
-      <p className="text-[11px] text-[#5C554E] tracking-wide text-center mt-2">
-        XAVIERA — L’art de l’accueil à Tropicana
+      <p
+        className={`text-[11px] tracking-[0.2em] uppercase text-center mt-2 ${
+          isDark ? 'text-[#E8C58E]' : 'text-[#5C554E]'
+        }`}
+      >
+        Xaviera — L’art de l’accueil à Tropicana
       </p>
     </div>
   );
 }
 
-export default function HeroAmbient3D() {
+function shouldUse2DFallback(): boolean {
+  if (typeof window === 'undefined') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+  if (window.innerWidth < 640) return true;
+  const nav = navigator as Navigator & {
+    deviceMemory?: number;
+    connection?: { saveData?: boolean; effectiveType?: string };
+  };
+  if (nav.connection?.saveData) return true;
+  if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency <= 2) {
+    return true;
+  }
+  if (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2) {
+    return true;
+  }
+  return false;
+}
+
+export default function HeroAmbient3D({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [useFallback, setUseFallback] = useState(false);
+  const [useFallback, setUseFallback] = useState(() => shouldUse2DFallback());
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isSmallViewport = typeof window !== 'undefined' && window.innerWidth < 640;
+    const syncFallback = () => {
+      setUseFallback(shouldUse2DFallback());
+    };
+    window.addEventListener('resize', syncFallback);
+    window.addEventListener('orientationchange', syncFallback);
+    return () => {
+      window.removeEventListener('resize', syncFallback);
+      window.removeEventListener('orientationchange', syncFallback);
+    };
+  }, []);
 
-    if (prefersReduced || isSmallViewport) {
-      setUseFallback(true);
-      return;
-    }
+  useEffect(() => {
+    if (useFallback) return;
 
     const mount = containerRef.current;
     if (!mount) return;
 
+    const isDark = theme === 'dark';
+    const bgHex = isDark ? '#14110F' : '#FAF7F2';
     const isSoftwareGl = detectSoftwareWebGL();
     let renderer: THREE.WebGLRenderer | null = null;
     let frameId = 0;
     let disposed = false;
+    let inViewport = true;
 
     try {
       const width = mount.clientWidth || 460;
       const height = mount.clientHeight || 460;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#FAF7F2');
-      scene.fog = new THREE.Fog('#FAF7F2', 8.5, 16);
+      scene.background = new THREE.Color(bgHex);
+      scene.fog = new THREE.Fog(bgHex, 8.5, 16);
 
       const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 40);
       camera.position.set(0, 0.45, 7.6);
@@ -158,10 +198,11 @@ export default function HeroAmbient3D() {
         powerPreference: 'high-performance',
       });
       renderer.setSize(width, height);
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      const maxDpr = window.innerWidth < 1024 ? 1.5 : 2;
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, maxDpr));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMappingExposure = isDark ? 1.18 : 1.08;
       renderer.shadowMap.enabled = !isSoftwareGl;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -176,11 +217,14 @@ export default function HeroAmbient3D() {
       scene.environment = envTexture;
       pmrem.dispose();
 
-      // Éclairage studio 3 points chaud / neutre
-      const hemi = new THREE.HemisphereLight('#FAF7F2', '#CFC5B6', 0.85);
+      const hemi = new THREE.HemisphereLight(
+        isDark ? '#F5E6CF' : '#FAF7F2',
+        isDark ? '#2C221E' : '#CFC5B6',
+        isDark ? 0.72 : 0.85
+      );
       scene.add(hemi);
 
-      const keyLight = new THREE.DirectionalLight('#FFF3DC', 1.75);
+      const keyLight = new THREE.DirectionalLight('#FFF3DC', isDark ? 2.0 : 1.75);
       keyLight.position.set(4.5, 6.5, 5.5);
       if (!isSoftwareGl) {
         keyLight.castShadow = true;
@@ -198,43 +242,41 @@ export default function HeroAmbient3D() {
       fillLight.position.set(-4.5, 2.0, 3.5);
       scene.add(fillLight);
 
-      const rimLight = new THREE.DirectionalLight('#870B0B', 1.1);
+      const rimLight = new THREE.DirectionalLight('#870B0B', isDark ? 1.65 : 1.1);
       rimLight.position.set(-3.5, -2.5, -3.5);
       scene.add(rimLight);
 
-      // Sculpture architecturale composite Xaviera (8 pièces distinctes)
       const rootGroup = new THREE.Group();
       const sculptureGroup = new THREE.Group();
 
       const burgundyMat = new THREE.MeshPhysicalMaterial({
         color: new THREE.Color('#870B0B'),
-        metalness: 0.18,
-        roughness: 0.34,
-        clearcoat: 0.65,
-        clearcoatRoughness: 0.22,
+        metalness: 0.22,
+        roughness: 0.3,
+        clearcoat: 0.75,
+        clearcoatRoughness: 0.2,
       });
 
       const goldMat = new THREE.MeshPhysicalMaterial({
         color: new THREE.Color('#DE9433'),
         metalness: 0.94,
-        roughness: 0.18,
-        anisotropy: 0.8,
+        roughness: 0.16,
+        anisotropy: 0.85,
         anisotropyRotation: Math.PI / 4,
       });
 
       const champagneMat = new THREE.MeshPhysicalMaterial({
         color: new THREE.Color('#E8C07D'),
-        metalness: 0.85,
-        roughness: 0.24,
+        metalness: 0.86,
+        roughness: 0.22,
       });
 
       const stoneMat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color('#EAE3D6'),
-        metalness: 0.04,
-        roughness: 0.78,
+        color: new THREE.Color(isDark ? '#26211D' : '#EAE3D6'),
+        metalness: 0.06,
+        roughness: 0.74,
       });
 
-      // 1 & 2. Branches principales du X chanfreinées
       const ribbonGeom = createChamferedRibbonGeometry();
       const ribbonA = new THREE.Mesh(ribbonGeom, burgundyMat);
       ribbonA.rotation.z = Math.PI / 5.1;
@@ -247,7 +289,6 @@ export default function HeroAmbient3D() {
       ribbonB.castShadow = !isSoftwareGl;
       sculptureGroup.add(ribbonB);
 
-      // 3 & 4. Lisérés dorés épousant l'intersection
       const trimGeom = new THREE.BoxGeometry(0.045, 3.05, 0.24);
       const trimA = new THREE.Mesh(trimGeom, champagneMat);
       trimA.rotation.z = Math.PI / 5.1;
@@ -259,7 +300,6 @@ export default function HeroAmbient3D() {
       trimB.position.z = -0.03;
       sculptureGroup.add(trimB);
 
-      // 5. Losange central sculpté en laiton/or brossé
       const diamondGeom = new THREE.OctahedronGeometry(0.54, 0);
       const diamond = new THREE.Mesh(diamondGeom, goldMat);
       diamond.scale.set(0.76, 1.16, 0.48);
@@ -267,7 +307,6 @@ export default function HeroAmbient3D() {
       diamond.castShadow = !isSoftwareGl;
       sculptureGroup.add(diamond);
 
-      // 6 & 7. Double anneau orbital incliné
       const outerRingGeom = new THREE.TorusGeometry(2.05, 0.022, 16, 84);
       const outerRing = new THREE.Mesh(outerRingGeom, goldMat);
       outerRing.rotation.x = Math.PI / 2.5;
@@ -283,7 +322,6 @@ export default function HeroAmbient3D() {
       sculptureGroup.position.y = 0.22;
       rootGroup.add(sculptureGroup);
 
-      // 8 & 9. Socle pierre architecturale & bague dorée
       const plinthGeom = new THREE.CylinderGeometry(1.42, 1.62, 0.16, 48);
       const plinth = new THREE.Mesh(plinthGeom, stoneMat);
       plinth.position.y = -1.96;
@@ -296,8 +334,7 @@ export default function HeroAmbient3D() {
       plinthTrim.position.y = -1.88;
       rootGroup.add(plinthTrim);
 
-      // 10. Ombre douce de contact ancrée au sol
-      const shadowTex = createContactShadowTexture();
+      const shadowTex = createContactShadowTexture(isDark);
       const shadowPlaneGeom = new THREE.PlaneGeometry(3.8, 3.8);
       const shadowPlaneMat = new THREE.MeshBasicMaterial({
         map: shadowTex,
@@ -310,7 +347,6 @@ export default function HeroAmbient3D() {
       shadowPlane.position.y = -2.05;
       rootGroup.add(shadowPlane);
 
-      // 11. Poussière dorée flottante discrète
       const particleCount = 36;
       const particlePos = new Float32Array(particleCount * 3);
       for (let i = 0; i < particleCount; i++) {
@@ -327,7 +363,7 @@ export default function HeroAmbient3D() {
         size: 0.08,
         map: particleTex,
         transparent: true,
-        opacity: 0.72,
+        opacity: isDark ? 0.85 : 0.72,
         depthWrite: false,
         sizeAttenuation: true,
       });
@@ -352,12 +388,12 @@ export default function HeroAmbient3D() {
         if (rect.width <= 0 || rect.height <= 0) return;
         const nx = (ev.clientX - rect.left) / rect.width - 0.5;
         const ny = (ev.clientY - rect.top) / rect.height - 0.5;
-        targetRotY = nx * 0.52;
-        targetRotX = ny * 0.24;
+        targetRotY = nx * 0.56;
+        targetRotX = ny * 0.26;
       };
 
       const onScroll = () => {
-        scrollRatio = Math.min(Math.max(window.scrollY / 600, 0), 1);
+        scrollRatio = Math.min(Math.max(window.scrollY / 900, 0), 1);
       };
 
       mount.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -369,9 +405,14 @@ export default function HeroAmbient3D() {
         const h = mount.clientHeight || 460;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        const nextDpr = window.innerWidth < 1024 ? 1.5 : 2;
+        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, nextDpr));
         renderer.setSize(w, h);
       };
       window.addEventListener('resize', onResize);
+      const resizeObserver =
+        typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+      resizeObserver?.observe(mount);
 
       const afterDraw = (cb: () => void) => {
         if (!renderer || disposed) return;
@@ -396,8 +437,14 @@ export default function HeroAmbient3D() {
       };
 
       const clock = new THREE.Clock();
+      let loopActive = false;
+
       const tick = () => {
-        if (disposed || !renderer) return;
+        if (disposed || !renderer || !inViewport) {
+          loopActive = false;
+          return;
+        }
+        loopActive = true;
         const dt = Math.min(clock.getDelta(), 0.08);
         const elapsed = clock.getElapsedTime();
 
@@ -429,17 +476,46 @@ export default function HeroAmbient3D() {
         }
       };
 
-      if (isSoftwareGl) {
-        renderer.render(scene, camera);
-        afterDraw(tick);
-      } else {
-        frameId = requestAnimationFrame(tick);
-      }
+      const startLoop = () => {
+        if (disposed || loopActive || !inViewport) return;
+        clock.getDelta();
+        loopActive = true;
+        if (isSoftwareGl) {
+          renderer?.render(scene, camera);
+          afterDraw(tick);
+        } else {
+          frameId = requestAnimationFrame(tick);
+        }
+      };
+
+      const intersectionObserver =
+        typeof IntersectionObserver !== 'undefined'
+          ? new IntersectionObserver(
+              (entries) => {
+                const entry = entries[0];
+                inViewport = Boolean(entry?.isIntersecting);
+                if (inViewport) {
+                  startLoop();
+                } else {
+                  loopActive = false;
+                  cancelAnimationFrame(frameId);
+                  clearTimeout(frameId);
+                }
+              },
+              { threshold: 0.05 }
+            )
+          : null;
+      intersectionObserver?.observe(mount);
+
+      startLoop();
 
       return () => {
         disposed = true;
+        loopActive = false;
         cancelAnimationFrame(frameId);
         clearTimeout(frameId);
+        resizeObserver?.disconnect();
+        intersectionObserver?.disconnect();
         renderer?.domElement.removeEventListener('webglcontextlost', onContextLost);
         mount.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('scroll', onScroll);
@@ -470,17 +546,21 @@ export default function HeroAmbient3D() {
     } catch {
       setUseFallback(true);
     }
-  }, []);
+  }, [theme, useFallback]);
 
   if (useFallback) {
-    return <HeroAmbient2DFallback />;
+    return <HeroAmbient2DFallback theme={theme} />;
   }
 
   return (
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="w-full h-full min-h-[360px] border border-black/10 bg-[#FAF7F2] overflow-hidden"
+      className={`w-full h-full min-h-[280px] sm:min-h-[360px] overflow-hidden ${
+        theme === 'dark'
+          ? 'bg-[#14110F] border border-white/10'
+          : 'bg-[#FAF7F2] border border-black/10'
+      }`}
     />
   );
 }

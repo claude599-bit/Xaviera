@@ -6,6 +6,7 @@ import { DEMO_SERVICE_TAG } from '../lib/constants';
 import { eventRequestFormSchema } from '../lib/validation';
 import { submitEventRequestAtomically } from '../lib/firestorePublic';
 import { ArchitecturalMedia } from '../components/ArchitecturalMedia';
+import { SplitTextReveal } from '../components/CinematicPrimitives';
 import { SeoHead } from '../components/SeoHead';
 
 export function EventsPage() {
@@ -145,14 +146,17 @@ export function EventsPage() {
         canonicalPath="/evenements"
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12">
-        <div className="max-w-2xl border-b border-black/10 pb-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#DE9433] mb-2">
+      <div className="max-w-[1360px] 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-20 space-y-10 sm:space-y-14">
+        <div className="max-w-2xl border-b border-black/10 pb-8 sm:pb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#870B0B] mb-3">
             Événements professionnels & privés
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E1B18] mb-3">
-            Réunions & événements
-          </h1>
+          <SplitTextReveal
+            text="Réunions & événements"
+            as="h1"
+            immediate
+            className="font-display text-[clamp(2rem,4.5vw,3.75rem)] font-semibold text-[#1E1B18] leading-[1.06] mb-4"
+          />
           <p className="text-sm sm:text-base text-[#5C554E] leading-relaxed">
             {isDemoMode
               ? 'Scénarios d’aménagement présentés à titre de démonstration. Les surfaces, équipements et jauges officielles sont à confirmer avec la direction avant tout engagement.'
@@ -161,13 +165,14 @@ export function EventsPage() {
         </div>
 
         {eventSpaces.length > 0 && (
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-9">
             {eventSpaces.map((space) => {
               const isSpaceDemo = Boolean(space.isDemo || isDemoMode);
               return (
                 <article
                   key={space.id}
-                  className="bg-white border border-black/10 flex flex-col justify-between"
+                  data-cursor="Devis"
+                  className="bg-white border border-black/10 flex flex-col justify-between group hover:border-[#870B0B]/40 transition-colors"
                 >
                   <div>
                     <ArchitecturalMedia
@@ -175,14 +180,17 @@ export function EventsPage() {
                       alt={space.title}
                       label={space.title}
                       demoCaption={isSpaceDemo ? 'Visuel de démonstration' : undefined}
+                      sizes="(max-width: 768px) 100vw, 48vw"
                     />
-                    <div className="p-6 space-y-3">
+                    <div className="p-5 sm:p-7 space-y-3">
                       {isSpaceDemo && (
                         <p className="text-[11px] font-semibold text-[#8A540D]">
                           {DEMO_SERVICE_TAG}
                         </p>
                       )}
-                      <h2 className="text-xl font-bold text-[#1E1B18]">{space.title}</h2>
+                      <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E1B18] group-hover:text-[#870B0B] transition-colors">
+                        {space.title}
+                      </h2>
                       <p className="text-sm text-[#5C554E] leading-relaxed">{space.description}</p>
                       <div className="flex flex-wrap gap-3 text-xs text-[#1E1B18] pt-3 border-t border-black/10 tabular-nums">
                         {space.surfaceSqm ? (
@@ -213,14 +221,14 @@ export function EventsPage() {
                       )}
                     </div>
                   </div>
-                  <div className="px-6 py-4 bg-[#FAF7F2] border-t border-black/10 flex items-center justify-between">
+                  <div className="px-5 sm:px-7 py-4 bg-[#FAF7F2] border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <span className="text-xs text-[#5C554E]">
                       {space.conditions || 'Devis personnalisé sur demande'}
                     </span>
                     <button
                       type="button"
                       onClick={() => selectScenarioForQuote(space.title)}
-                      className="text-xs font-bold text-[#870B0B] hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      className="min-h-[40px] text-xs font-bold uppercase tracking-wider text-[#870B0B] hover:underline inline-flex items-center gap-1.5 cursor-pointer shrink-0 self-start sm:self-auto"
                     >
                       Demander un devis pour ce format
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -252,7 +260,7 @@ export function EventsPage() {
             id="event-quote-form"
             onSubmit={handleSubmit}
             noValidate
-            className="max-w-3xl bg-white border border-black/10 p-6 sm:p-8 space-y-6"
+            className="max-w-3xl bg-white border border-black/10 p-5 sm:p-8 space-y-6"
           >
             <h2 className="text-xl font-bold text-[#1E1B18] border-b border-black/10 pb-3">
               Demande de devis événementiel
@@ -278,7 +286,7 @@ export function EventsPage() {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-1.5">
                   Type d’événement *
@@ -289,7 +297,7 @@ export function EventsPage() {
                   onChange={(e) => setEventType(e.target.value)}
                   placeholder="Séminaire, atelier, réception..."
                   required
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
                 {fieldErrors.eventType && (
                   <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.eventType}</p>
@@ -306,7 +314,7 @@ export function EventsPage() {
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm tabular-nums"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                 />
                 {fieldErrors.eventDate && (
                   <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.eventDate}</p>
@@ -323,7 +331,7 @@ export function EventsPage() {
                   onChange={(e) => setTimeSlot(e.target.value)}
                   placeholder="Ex. 08h30 - 17h00"
                   required
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
                 {fieldErrors.timeSlot && (
                   <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.timeSlot}</p>
@@ -341,7 +349,7 @@ export function EventsPage() {
                   value={attendeesCount}
                   onChange={(e) => setAttendeesCount(Number(e.target.value))}
                   required
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm tabular-nums"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                 />
               </div>
 
@@ -354,7 +362,7 @@ export function EventsPage() {
                   value={roomLayout}
                   onChange={(e) => setRoomLayout(e.target.value)}
                   placeholder="En U, théâtre, banquet..."
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
 
@@ -367,12 +375,12 @@ export function EventsPage() {
                   value={indicativeBudget}
                   onChange={(e) => setIndicativeBudget(e.target.value)}
                   placeholder="Optionnel"
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-1.5">
                   Besoins restauration
@@ -382,7 +390,7 @@ export function EventsPage() {
                   value={cateringNeeds}
                   onChange={(e) => setCateringNeeds(e.target.value)}
                   placeholder="Pause café, déjeuner..."
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
               <div>
@@ -394,12 +402,12 @@ export function EventsPage() {
                   value={technicalNeeds}
                   onChange={(e) => setTechnicalNeeds(e.target.value)}
                   placeholder="Vidéoprojecteur, sonorisation..."
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2 border-t border-black/10">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 pt-2 border-t border-black/10">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-1.5">
                   Nom complet *
@@ -409,7 +417,7 @@ export function EventsPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
                 {fieldErrors.fullName && (
                   <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.fullName}</p>
@@ -424,7 +432,7 @@ export function EventsPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm tabular-nums"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                 />
                 {fieldErrors.phone && (
                   <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.phone}</p>
@@ -439,7 +447,7 @@ export function EventsPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
                 {fieldErrors.email && (
                   <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.email}</p>
@@ -455,7 +463,7 @@ export function EventsPage() {
                 rows={2}
                 value={attachmentNote}
                 onChange={(e) => setAttachmentNote(e.target.value)}
-                className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
 
@@ -464,7 +472,7 @@ export function EventsPage() {
                 type="checkbox"
                 checked={privacyAccepted}
                 onChange={(e) => setPrivacyAccepted(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-[#870B0B]"
+                className="mt-0.5 w-4 h-4 accent-[#870B0B] shrink-0"
               />
               <span>
                 J’accepte le traitement de ces données pour l’établissement de mon devis, conformément à la{' '}
@@ -481,7 +489,7 @@ export function EventsPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#870B0B] text-white text-sm font-bold hover:bg-[#620606] disabled:opacity-60 cursor-pointer"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#870B0B] text-white text-sm font-bold hover:bg-[#620606] disabled:opacity-60 cursor-pointer"
             >
               {submitting ? 'Envoi en cours...' : 'Demander un devis'}
               <ArrowRight className="w-4 h-4" />

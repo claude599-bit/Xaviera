@@ -209,18 +209,18 @@ export function AdminPage() {
           description="Accès réservé au personnel autorisé de Xaviera Hôtel."
           canonicalPath="/admin"
         />
-        <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-white border border-black/15 p-8 space-y-6 text-center">
+        <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-4 sm:p-6">
+          <div className="max-w-md w-full bg-white border border-black/15 p-6 sm:p-8 space-y-6 text-center">
             <img
               src={OFFICIAL_LOGO_URL}
               alt="Xaviera Hôtel"
-              className="h-16 w-auto mx-auto object-contain"
+              className="h-14 sm:h-16 w-auto mx-auto object-contain"
             />
             <div className="space-y-2">
               <p className="text-xs font-bold uppercase tracking-widest text-[#DE9433]">
                 Back-office sécurisé
               </p>
-              <h1 className="text-2xl font-extrabold text-[#1E1B18]">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-[#1E1B18]">
                 Administration Xaviera Hôtel
               </h1>
               <p className="text-xs text-[#5C554E] leading-relaxed">
@@ -238,7 +238,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={signInWithGoogle}
-              className="w-full py-3 bg-[#870B0B] text-white text-sm font-bold hover:bg-[#620606] transition-colors cursor-pointer"
+              className="w-full min-h-[46px] py-3 px-4 bg-[#870B0B] text-white text-sm font-bold hover:bg-[#620606] transition-colors cursor-pointer"
             >
               Se connecter avec Google
             </button>
@@ -247,14 +247,14 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={signOut}
-                className="w-full py-2 border border-black/15 text-xs font-semibold text-[#5C554E] cursor-pointer"
+                className="w-full min-h-[42px] py-2 px-3 border border-black/15 text-xs font-semibold text-[#5C554E] cursor-pointer break-all"
               >
                 Changer de compte ({firebaseUser.email})
               </button>
             )}
 
             <div className="pt-4 border-t border-black/10">
-              <Link to="/" className="text-xs font-semibold text-[#870B0B] hover:underline">
+              <Link to="/" className="inline-flex items-center min-h-[40px] px-3 text-xs font-semibold text-[#870B0B] hover:underline">
                 Retour au site public
               </Link>
             </div>
@@ -376,18 +376,41 @@ export function AdminPage() {
       />
 
       <div className="min-h-screen bg-[#FAF7F2] flex flex-col lg:flex-row">
-        {/* Sidebar */}
-        <aside className="lg:w-64 shrink-0 bg-[#1A1715] text-[#FAF7F2] flex flex-col justify-between border-r border-black/15">
+        {/* Sidebar (compact bar on mobile/tablet, full vertical sidebar on lg+) */}
+        <aside className="lg:w-64 xl:w-72 shrink-0 bg-[#1A1715] text-[#FAF7F2] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-black/15">
           <div>
-            <div className="p-5 border-b border-white/10">
-              <div className="bg-[#FAF7F2] px-4 py-2.5 inline-block mb-3">
-                <img src={OFFICIAL_LOGO_URL} alt="Xaviera Hôtel" className="h-9 w-auto object-contain" />
+            <div className="p-3.5 sm:p-4 lg:p-5 border-b border-white/10 flex items-center justify-between lg:block gap-3">
+              <div className="flex items-center gap-3 lg:block min-w-0">
+                <div className="bg-[#FAF7F2] px-3 py-1.5 sm:px-4 sm:py-2.5 inline-block lg:mb-3 shrink-0">
+                  <img src={OFFICIAL_LOGO_URL} alt="Xaviera Hôtel" className="h-7 sm:h-8 lg:h-9 w-auto object-contain" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] sm:text-xs font-bold text-[#DE9433] truncate">{ROLE_LABELS[role]}</p>
+                  <p className="text-xs text-white/75 truncate mt-0.5">{staffProfile.displayName}</p>
+                </div>
               </div>
-              <p className="text-xs font-bold text-[#DE9433]">{ROLE_LABELS[role]}</p>
-              <p className="text-xs text-white/75 truncate mt-0.5">{staffProfile.displayName}</p>
+              <div className="flex items-center gap-2 lg:hidden shrink-0">
+                <Link
+                  to="/"
+                  className="inline-flex items-center justify-center w-10 h-10 border border-white/15 text-[#D6CFC5] hover:text-white"
+                  title="Voir le site public"
+                  aria-label="Voir le site public"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={signOut}
+                  className="inline-flex items-center justify-center w-10 h-10 border border-white/15 text-[#D6CFC5] hover:text-white cursor-pointer"
+                  title="Déconnexion"
+                  aria-label="Déconnexion"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
-            <nav className="p-3 flex lg:flex-col gap-1 overflow-x-auto" aria-label="Menu administration">
+            <nav className="px-3 py-2.5 lg:p-3 flex lg:flex-col gap-1.5 lg:gap-1 overflow-x-auto" aria-label="Menu administration">
               {menuItems
                 .filter((m) => m.visible)
                 .map((item) => (
@@ -395,7 +418,7 @@ export function AdminPage() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveTab(item.id)}
-                    className={`flex items-center gap-2.5 px-3 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`flex items-center gap-2.5 min-h-[42px] px-3 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       activeTab === item.id
                         ? 'bg-[#870B0B] text-white'
                         : 'text-[#D6CFC5] hover:bg-white/10'
@@ -408,7 +431,7 @@ export function AdminPage() {
             </nav>
           </div>
 
-          <div className="p-4 border-t border-white/10 space-y-2 text-xs">
+          <div className="hidden lg:block p-4 border-t border-white/10 space-y-2 text-xs">
             <Link
               to="/"
               className="flex items-center gap-2 text-[#D6CFC5] hover:text-white py-1.5"
@@ -429,9 +452,9 @@ export function AdminPage() {
 
         {/* Contenu principal Back-office */}
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="bg-white border-b border-black/10 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-sm">
-              <ShieldCheck className="w-4 h-4 text-[#870B0B]" />
+          <header className="bg-white border-b border-black/10 px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm">
+              <ShieldCheck className="w-4 h-4 text-[#870B0B] shrink-0" />
               <span className="font-bold text-[#1E1B18]">
                 {menuItems.find((m) => m.id === activeTab)?.label}
               </span>
@@ -445,12 +468,12 @@ export function AdminPage() {
                 {isDemoMode ? 'Mode Démo actif' : 'Mode Production'}
               </span>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               {unreadNotifs.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setActiveTab('reservations')}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#870B0B] bg-[#870B0B]/10 px-3 py-1.5 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 min-h-[38px] text-xs font-bold text-[#870B0B] bg-[#870B0B]/10 px-3 py-1.5 cursor-pointer"
                 >
                   <Bell className="w-3.5 h-3.5" />
                   <span className="tabular-nums">{unreadNotifs.length} nouvelle(s)</span>
@@ -459,14 +482,14 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={() => void loadAdminData()}
-                className="text-xs font-semibold text-[#5C554E] hover:text-[#1E1B18] cursor-pointer"
+                className="min-h-[38px] px-2.5 text-xs font-semibold text-[#5C554E] hover:text-[#1E1B18] cursor-pointer"
               >
                 {loadingData ? 'Actualisation...' : 'Actualiser'}
               </button>
             </div>
           </header>
 
-          <main className="p-6 lg:p-8 flex-1 space-y-6">
+          <main className="p-4 sm:p-6 lg:p-8 flex-1 space-y-6">
             {activeTab === 'dashboard' && (
               <div className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums">
@@ -507,12 +530,12 @@ export function AdminPage() {
                 </div>
 
                 {/* Panneau Mode Démonstration & Données de préproduction */}
-                <div className="bg-white border border-black/10 p-6 space-y-5">
+                <div className="bg-white border border-black/10 p-4 sm:p-6 space-y-5">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-black/10 pb-4">
                     <div>
                       <h2 className="text-base font-bold text-[#1E1B18] flex items-center gap-2">
-                        <Database className="w-4 h-4 text-[#870B0B]" />
-                        Mode Démonstration & Données de préproduction
+                        <Database className="w-4 h-4 text-[#870B0B] shrink-0" />
+                        <span>Mode Démonstration & Données de préproduction</span>
                       </h2>
                       <p className="text-xs text-[#5C554E] mt-1">
                         Isole les contenus illustratifs (<span className="font-mono">isDemo: true</span>) sans affecter vos données réelles.
@@ -524,7 +547,7 @@ export function AdminPage() {
                         type="button"
                         disabled={togglingDemo}
                         onClick={handleToggleDemoMode}
-                        className={`px-4 py-2 text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`min-h-[42px] px-4 py-2 text-xs font-bold border transition-colors cursor-pointer sm:whitespace-nowrap text-center ${
                           isDemoMode
                             ? 'bg-[#1E1B18] text-white border-[#1E1B18] hover:bg-[#870B0B] hover:border-[#870B0B]'
                             : 'bg-[#870B0B] text-white border-[#870B0B]'
@@ -548,7 +571,7 @@ export function AdminPage() {
                     <p className="text-xs font-semibold text-[#5C554E] mb-3">
                       Éléments <span className="font-mono">isDemo: true</span> actuellement persistés en base Firestore ({totalFirestoreDemoDocs} document{totalFirestoreDemoDocs > 1 ? 's' : ''}) :
                     </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs tabular-nums">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-xs tabular-nums">
                       {[
                         { label: 'Chambres', count: firestoreDemoCounts.rooms },
                         { label: 'Services', count: firestoreDemoCounts.services },
@@ -572,12 +595,12 @@ export function AdminPage() {
                   </div>
 
                   {isManagerOrAbove && (
-                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
                       <button
                         type="button"
                         disabled={seedingDemo}
                         onClick={handleSeedDemo}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#870B0B] text-white text-xs font-bold hover:bg-[#620606] disabled:opacity-60 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 bg-[#870B0B] text-white text-xs font-bold hover:bg-[#620606] disabled:opacity-60 cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${seedingDemo ? 'animate-spin' : ''}`} />
                         {seedingDemo
@@ -588,7 +611,7 @@ export function AdminPage() {
                       <button
                         type="button"
                         onClick={() => setPurgeDialogOpen((v) => !v)}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#870B0B]/40 text-[#870B0B] text-xs font-bold hover:bg-[#870B0B]/10 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 border border-[#870B0B]/40 text-[#870B0B] text-xs font-bold hover:bg-[#870B0B]/10 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         Purger uniquement les données démo
@@ -597,7 +620,7 @@ export function AdminPage() {
                       <button
                         type="button"
                         onClick={handleExportChecklist}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 border border-black/20 text-[#1E1B18] text-xs font-bold hover:border-[#870B0B] cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 border border-black/20 text-[#1E1B18] text-xs font-bold hover:border-[#870B0B] cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         Exporter checklist lancement (CSV)
@@ -613,19 +636,19 @@ export function AdminPage() {
                       <p className="text-[#3D3732] leading-relaxed">
                         Cette opération supprime exclusivement les documents marqués <span className="font-mono">isDemo: true</span> dans Firestore et préserve toutes les demandes, chambres, services et pages réelles. Saisissez <strong>SUPPRIMER DEMO</strong> pour exécuter :
                       </p>
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                         <input
                           type="text"
                           value={purgeConfirmText}
                           onChange={(e) => setPurgeConfirmText(e.target.value)}
                           placeholder="SUPPRIMER DEMO"
-                          className="px-3 py-2 border border-black/20 bg-white font-mono text-xs"
+                          className="min-h-[42px] px-3 py-2 border border-black/20 bg-white font-mono text-base sm:text-xs"
                         />
                         <button
                           type="button"
                           disabled={purgingDemo}
                           onClick={handlePurgeDemo}
-                          className="px-4 py-2 bg-[#870B0B] text-white font-bold hover:bg-[#620606] cursor-pointer"
+                          className="min-h-[42px] px-4 py-2 bg-[#870B0B] text-white font-bold hover:bg-[#620606] cursor-pointer"
                         >
                           {purgingDemo ? 'Purge en cours...' : 'Confirmer la purge démo'}
                         </button>
@@ -635,7 +658,7 @@ export function AdminPage() {
                             setPurgeDialogOpen(false);
                             setPurgeConfirmText('');
                           }}
-                          className="px-3 py-2 border border-black/15 text-[#5C554E] cursor-pointer"
+                          className="min-h-[42px] px-3 py-2 border border-black/15 text-[#5C554E] cursor-pointer"
                         >
                           Annuler
                         </button>
@@ -646,11 +669,11 @@ export function AdminPage() {
 
                 {/* Notifications non lues */}
                 {unreadNotifs.length > 0 && (
-                  <div className="bg-white border border-black/10 p-6 space-y-3">
+                  <div className="bg-white border border-black/10 p-4 sm:p-6 space-y-3">
                     <h2 className="text-sm font-bold text-[#1E1B18]">Alertes réception récentes</h2>
                     <div className="divide-y divide-black/10 text-xs">
                       {unreadNotifs.map((n) => (
-                        <div key={n.id} className="py-2.5 flex items-center justify-between gap-4">
+                        <div key={n.id} className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                           <span className="font-semibold text-[#1E1B18]">{n.title}</span>
                           <button
                             type="button"
@@ -658,7 +681,7 @@ export function AdminPage() {
                               await markNotificationRead(n.id);
                               await loadAdminData();
                             }}
-                            className="text-[#870B0B] font-bold hover:underline cursor-pointer"
+                            className="self-start sm:self-auto min-h-[36px] text-[#870B0B] font-bold hover:underline cursor-pointer shrink-0"
                           >
                             Marquer comme lu
                           </button>
@@ -669,7 +692,7 @@ export function AdminPage() {
                 )}
 
                 {/* Checklist de validation avant mise en ligne */}
-                <div className="bg-white border border-black/10 p-6 space-y-4">
+                <div className="bg-white border border-black/10 p-4 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-sm font-bold text-[#1E1B18]">
                       Checklist de validation direction avant mise en production
@@ -678,7 +701,7 @@ export function AdminPage() {
                       <button
                         type="button"
                         onClick={handleExportChecklist}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#870B0B] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1.5 min-h-[38px] text-xs font-bold text-[#870B0B] hover:underline cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         Exporter CSV
@@ -687,11 +710,11 @@ export function AdminPage() {
                   </div>
                   <ul className="space-y-2.5 text-sm">
                     {launchChecklist.map((item, idx) => (
-                      <li key={idx} className="flex items-center gap-2.5">
+                      <li key={idx} className="flex items-start sm:items-center gap-2.5">
                         {item.done ? (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5 sm:mt-0" />
                         ) : (
-                          <Circle className="w-4 h-4 text-[#DE9433] shrink-0" />
+                          <Circle className="w-4 h-4 text-[#DE9433] shrink-0 mt-0.5 sm:mt-0" />
                         )}
                         <span className={item.done ? 'text-[#1E1B18]' : 'text-[#5C554E]'}>
                           {item.label}
@@ -701,7 +724,7 @@ export function AdminPage() {
                   </ul>
 
                   <div className="pt-4 border-t border-black/10 overflow-x-auto">
-                    <table className="w-full text-left text-xs border-collapse">
+                    <table className="w-full min-w-[560px] text-left text-xs border-collapse">
                       <thead>
                         <tr className="border-b border-black/10 bg-[#FAF7F2] text-[#5C554E] uppercase tracking-wider">
                           <th className="py-2 px-3 font-bold">Domaine</th>

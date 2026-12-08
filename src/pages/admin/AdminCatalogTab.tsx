@@ -154,7 +154,7 @@ export function AdminRoomsTab({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-black/10 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 bg-white border border-black/10 p-4">
         <div>
           <h2 className="text-base font-bold text-[#1E1B18]">
             Catégories de chambres ({rooms.length})
@@ -167,7 +167,7 @@ export function AdminRoomsTab({
           <button
             type="button"
             onClick={openNew}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#870B0B] text-white text-xs font-bold hover:bg-[#620606] cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold hover:bg-[#620606] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Ajouter une catégorie
@@ -176,12 +176,12 @@ export function AdminRoomsTab({
       </div>
 
       {editing && (
-        <form onSubmit={handleSave} className="bg-white border border-[#870B0B]/30 p-6 space-y-4">
+        <form onSubmit={handleSave} className="bg-white border border-[#870B0B]/30 p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-black/10 pb-3">
             <h3 className="text-sm font-bold text-[#1E1B18]">
               {editing.id ? 'Modifier la catégorie' : 'Nouvelle catégorie de chambre'}
             </h3>
-            <button type="button" onClick={() => setEditing(null)} className="p-1 text-[#5C554E] cursor-pointer">
+            <button type="button" onClick={() => setEditing(null)} className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-1 text-[#5C554E] cursor-pointer" aria-label="Fermer">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -199,7 +199,7 @@ export function AdminRoomsTab({
                     slug: editing.id ? editing.slug : toSlug(e.target.value),
                   })
                 }
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -209,7 +209,7 @@ export function AdminRoomsTab({
                 required
                 value={editing.slug || ''}
                 onChange={(e) => setEditing({ ...editing, slug: toSlug(e.target.value) })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2] font-mono text-xs"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] font-mono text-base sm:text-xs"
               />
             </div>
             <div>
@@ -220,7 +220,7 @@ export function AdminRoomsTab({
                 max={20}
                 value={editing.capacityAdults ?? 2}
                 onChange={(e) => setEditing({ ...editing, capacityAdults: Number(e.target.value) })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2] tabular-nums"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
               />
             </div>
             <div>
@@ -231,7 +231,7 @@ export function AdminRoomsTab({
                 max={20}
                 value={editing.capacityChildren ?? 0}
                 onChange={(e) => setEditing({ ...editing, capacityChildren: Number(e.target.value) })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2] tabular-nums"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
               />
             </div>
             <div>
@@ -242,7 +242,7 @@ export function AdminRoomsTab({
                 max={1000}
                 value={editing.surfaceSqm ?? 0}
                 onChange={(e) => setEditing({ ...editing, surfaceSqm: Number(e.target.value) })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2] tabular-nums"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
               />
             </div>
             <div>
@@ -251,7 +251,7 @@ export function AdminRoomsTab({
                 type="text"
                 value={editing.bedType || ''}
                 onChange={(e) => setEditing({ ...editing, bedType: e.target.value })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -261,7 +261,7 @@ export function AdminRoomsTab({
                 value={editing.priceIndicative || ''}
                 onChange={(e) => setEditing({ ...editing, priceIndicative: e.target.value })}
                 placeholder="Laisser vide pour « Sur demande »"
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2] tabular-nums"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
               />
             </div>
             <div>
@@ -270,7 +270,7 @@ export function AdminRoomsTab({
                 type="text"
                 value={editing.priceCurrency || 'FCFA'}
                 onChange={(e) => setEditing({ ...editing, priceCurrency: e.target.value })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
           </div>
@@ -283,7 +283,7 @@ export function AdminRoomsTab({
                 maxLength={300}
                 value={editing.shortDescription || ''}
                 onChange={(e) => setEditing({ ...editing, shortDescription: e.target.value })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -292,7 +292,7 @@ export function AdminRoomsTab({
                 rows={3}
                 value={editing.description || ''}
                 onChange={(e) => setEditing({ ...editing, description: e.target.value })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full px-3 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -304,7 +304,7 @@ export function AdminRoomsTab({
                 value={amenitiesText}
                 onChange={(e) => setAmenitiesText(e.target.value)}
                 placeholder="Climatisation, Wi-Fi, Bureau..."
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -313,7 +313,7 @@ export function AdminRoomsTab({
                 type="text"
                 value={editing.conditions || ''}
                 onChange={(e) => setEditing({ ...editing, conditions: e.target.value })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -324,7 +324,7 @@ export function AdminRoomsTab({
                   value={editing.coverImageUrl || ''}
                   onChange={(e) => setEditing({ ...editing, coverImageUrl: e.target.value })}
                   placeholder="https://... ou /assets/..."
-                  className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                  className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
               <div>
@@ -334,7 +334,7 @@ export function AdminRoomsTab({
                   min={0}
                   value={editing.sortOrder ?? 1}
                   onChange={(e) => setEditing({ ...editing, sortOrder: Number(e.target.value) })}
-                  className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2] tabular-nums"
+                  className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                 />
               </div>
             </div>
@@ -347,11 +347,11 @@ export function AdminRoomsTab({
                 value={galleryUrlsText}
                 onChange={(e) => setGalleryUrlsText(e.target.value)}
                 placeholder="https://..."
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2] font-mono text-xs"
+                className="w-full px-3 py-2.5 border border-black/20 bg-[#FAF7F2] font-mono text-base sm:text-xs"
               />
             </div>
-            <div className="flex flex-wrap gap-6 pt-1">
-              <label className="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer">
+            <div className="flex flex-wrap gap-4 sm:gap-6 pt-1">
+              <label className="inline-flex items-center gap-2 min-h-[36px] text-sm font-semibold cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(editing.published)}
@@ -360,7 +360,7 @@ export function AdminRoomsTab({
                 />
                 Publier cette catégorie sur le site public
               </label>
-              <label className="inline-flex items-center gap-2 text-sm font-semibold text-[#8A540D] cursor-pointer">
+              <label className="inline-flex items-center gap-2 min-h-[36px] text-sm font-semibold text-[#8A540D] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(editing.isDemo)}
@@ -372,18 +372,18 @@ export function AdminRoomsTab({
             </div>
           </div>
 
-          <div className="flex gap-3 pt-2">
+          <div className="flex flex-wrap gap-3 pt-2">
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2.5 bg-[#870B0B] text-white text-xs font-bold hover:bg-[#620606] cursor-pointer"
+              className="min-h-[42px] px-5 py-2.5 bg-[#870B0B] text-white text-xs font-bold hover:bg-[#620606] cursor-pointer"
             >
               {saving ? 'Enregistrement...' : 'Enregistrer'}
             </button>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="px-5 py-2.5 border border-black/20 text-xs font-semibold cursor-pointer"
+              className="min-h-[42px] px-5 py-2.5 border border-black/20 text-xs font-semibold cursor-pointer"
             >
               Annuler
             </button>
@@ -392,17 +392,17 @@ export function AdminRoomsTab({
       )}
 
       {rooms.length === 0 ? (
-        <div className="bg-white border border-black/10 p-8 text-sm text-[#5C554E]">
+        <div className="bg-white border border-black/10 p-6 sm:p-8 text-sm text-[#5C554E]">
           Aucune catégorie de chambre enregistrée en base Firestore. Utilisez le tableau de bord pour injecter le jeu démo ou créez vos catégories officielles.
         </div>
       ) : (
         <div className="bg-white border border-black/10 divide-y divide-black/10">
           {rooms.map((room) => (
-            <div key={room.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
+            <div key={room.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C554E] mb-1">
                   <DemoRowBadge isDemo={room.isDemo} />
-                  <span className="font-mono">{room.slug}</span>
+                  <span className="font-mono break-all">{room.slug}</span>
                   <span aria-hidden="true">·</span>
                   <span className={room.published ? 'text-emerald-700 font-semibold' : 'text-[#5C554E]'}>
                     {room.published ? 'Publiée' : 'Brouillon masqué'}
@@ -414,12 +414,13 @@ export function AdminRoomsTab({
                 </p>
               </div>
               {canEdit && (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => openEdit(room)}
-                    className="p-2 border border-black/15 hover:border-[#870B0B] cursor-pointer"
+                    className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 hover:border-[#870B0B] cursor-pointer"
                     title="Modifier"
+                    aria-label="Modifier"
                   >
                     <Edit3 className="w-4 h-4" />
                   </button>
@@ -431,8 +432,9 @@ export function AdminRoomsTab({
                         showToast('Catégorie supprimée.', 'info');
                         await onRefresh();
                       }}
-                      className="p-2 border border-black/15 text-[#870B0B] hover:bg-[#870B0B]/10 cursor-pointer"
+                      className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 text-[#870B0B] hover:bg-[#870B0B]/10 cursor-pointer"
                       title="Supprimer"
+                      aria-label="Supprimer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -502,7 +504,7 @@ export function AdminServicesTab({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-black/10 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 bg-white border border-black/10 p-4">
         <div>
           <h2 className="text-base font-bold text-[#1E1B18]">
             Prestations & services ({services.length})
@@ -530,7 +532,7 @@ export function AdminServicesTab({
                 sortOrder: services.length + 1,
               })
             }
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Ajouter un service
@@ -539,14 +541,14 @@ export function AdminServicesTab({
       </div>
 
       {editing && (
-        <form onSubmit={handleSave} className="bg-white border border-[#870B0B]/30 p-6 space-y-4 text-sm">
+        <form onSubmit={handleSave} className="bg-white border border-[#870B0B]/30 p-4 sm:p-6 space-y-4 text-sm">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-bold text-[#5C554E] mb-1">Catégorie</label>
               <select
                 value={editing.category || 'autre'}
                 onChange={(e) => setEditing({ ...editing, category: e.target.value as ServiceCategory })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               >
                 {Object.entries(SERVICE_CATEGORY_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>
@@ -568,7 +570,7 @@ export function AdminServicesTab({
                     slug: editing.id ? editing.slug : toSlug(e.target.value),
                   })
                 }
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -578,7 +580,7 @@ export function AdminServicesTab({
                 required
                 value={editing.slug || ''}
                 onChange={(e) => setEditing({ ...editing, slug: toSlug(e.target.value) })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2] font-mono text-xs"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] font-mono text-base sm:text-xs"
               />
             </div>
           </div>
@@ -589,7 +591,7 @@ export function AdminServicesTab({
                 type="text"
                 value={editing.hours || ''}
                 onChange={(e) => setEditing({ ...editing, hours: e.target.value })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -598,7 +600,7 @@ export function AdminServicesTab({
                 type="text"
                 value={editing.priceInfo || ''}
                 onChange={(e) => setEditing({ ...editing, priceInfo: e.target.value })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
           </div>
@@ -609,7 +611,7 @@ export function AdminServicesTab({
               value={editing.imageUrl || ''}
               onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })}
               placeholder="https://... ou /assets/..."
-              className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             />
           </div>
           <div>
@@ -618,7 +620,7 @@ export function AdminServicesTab({
               type="text"
               value={editing.shortDescription || ''}
               onChange={(e) => setEditing({ ...editing, shortDescription: e.target.value })}
-              className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             />
           </div>
           <div>
@@ -627,11 +629,11 @@ export function AdminServicesTab({
               rows={3}
               value={editing.description || ''}
               onChange={(e) => setEditing({ ...editing, description: e.target.value })}
-              className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="w-full px-3 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             />
           </div>
-          <div className="flex flex-wrap gap-6">
-            <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
+          <div className="flex flex-wrap gap-4 sm:gap-6">
+            <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(editing.published)}
@@ -640,7 +642,7 @@ export function AdminServicesTab({
               />
               Publier ce service sur le site public
             </label>
-            <label className="inline-flex items-center gap-2 font-semibold text-[#8A540D] cursor-pointer">
+            <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold text-[#8A540D] cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(editing.isDemo)}
@@ -650,11 +652,11 @@ export function AdminServicesTab({
               Contenu de démonstration (isDemo)
             </label>
           </div>
-          <div className="flex gap-3">
-            <button type="submit" disabled={saving} className="px-5 py-2.5 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">
+          <div className="flex flex-wrap gap-3">
+            <button type="submit" disabled={saving} className="min-h-[42px] px-5 py-2.5 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">
               Enregistrer
             </button>
-            <button type="button" onClick={() => setEditing(null)} className="px-5 py-2.5 border border-black/20 text-xs font-semibold cursor-pointer">
+            <button type="button" onClick={() => setEditing(null)} className="min-h-[42px] px-5 py-2.5 border border-black/20 text-xs font-semibold cursor-pointer">
               Annuler
             </button>
           </div>
@@ -663,11 +665,11 @@ export function AdminServicesTab({
 
       <div className="bg-white border border-black/10 divide-y divide-black/10">
         {services.length === 0 ? (
-          <p className="p-8 text-sm text-[#5C554E]">Aucun service configuré en base Firestore.</p>
+          <p className="p-6 sm:p-8 text-sm text-[#5C554E]">Aucun service configuré en base Firestore.</p>
         ) : (
           services.map((srv) => (
-            <div key={srv.id} className="p-4 flex items-center justify-between gap-4">
-              <div>
+            <div key={srv.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C554E] mb-0.5">
                   <DemoRowBadge isDemo={srv.isDemo} />
                   <span>{SERVICE_CATEGORY_LABELS[srv.category]}</span>
@@ -679,8 +681,8 @@ export function AdminServicesTab({
                 <p className="font-bold text-[#1E1B18]">{srv.title}</p>
               </div>
               {canEdit && (
-                <div className="flex gap-2">
-                  <button type="button" onClick={() => setEditing(srv)} className="p-2 border border-black/15 cursor-pointer">
+                <div className="flex gap-2 shrink-0">
+                  <button type="button" onClick={() => setEditing(srv)} className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 cursor-pointer" aria-label="Modifier">
                     <Edit3 className="w-4 h-4" />
                   </button>
                   {canDelete && (
@@ -690,7 +692,8 @@ export function AdminServicesTab({
                         await deleteAdminDoc('services', srv.id, srv.title, currentStaff);
                         await onRefresh();
                       }}
-                      className="p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      aria-label="Supprimer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -775,7 +778,7 @@ export function AdminEventsTab({
 
       {canViewReq && (
         <section className="space-y-4">
-          <div className="flex items-center justify-between bg-white border border-black/10 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-black/10 p-4">
             <h2 className="text-base font-bold text-[#1E1B18]">
               Demandes de devis événementiel ({eventRequests.length})
             </h2>
@@ -798,7 +801,7 @@ export function AdminEventsTab({
                   ])
                 )
               }
-              className="px-3.5 py-2 border border-black/20 text-xs font-bold cursor-pointer"
+              className="min-h-[42px] px-3.5 py-2 border border-black/20 text-xs font-bold cursor-pointer"
             >
               Exporter CSV
             </button>
@@ -810,8 +813,8 @@ export function AdminEventsTab({
             ) : (
               eventRequests.map((er) => (
                 <div key={er.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <div className="flex items-center gap-2 mb-0.5">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-0.5">
                       <DemoRowBadge isDemo={er.isDemo} />
                       <p className="font-mono text-xs font-bold text-[#870B0B]">{er.referenceCode}</p>
                     </div>
@@ -830,7 +833,7 @@ export function AdminEventsTab({
                         setReqStatus(er.status);
                         setReqNotes(er.internalNotes || '');
                       }}
-                      className="px-3 py-1.5 border border-black/20 text-xs font-semibold cursor-pointer"
+                      className="self-start sm:self-auto min-h-[42px] px-4 py-2 border border-black/20 text-xs font-semibold cursor-pointer shrink-0"
                     >
                       Traiter
                     </button>
@@ -841,10 +844,10 @@ export function AdminEventsTab({
           </div>
 
           {selectedReq && canManageReq && (
-            <div className="bg-white border border-[#870B0B]/30 p-5 space-y-3 text-sm">
-              <div className="flex justify-between">
+            <div className="bg-white border border-[#870B0B]/30 p-4 sm:p-5 space-y-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-bold">Traitement devis {selectedReq.referenceCode}</h3>
-                <button type="button" onClick={() => setSelectedReq(null)} className="text-xs underline cursor-pointer">
+                <button type="button" onClick={() => setSelectedReq(null)} className="min-h-[36px] px-2 text-xs underline cursor-pointer">
                   Fermer
                 </button>
               </div>
@@ -852,7 +855,7 @@ export function AdminEventsTab({
                 <select
                   value={reqStatus}
                   onChange={(e) => setReqStatus(e.target.value as EventStatus)}
-                  className="px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                  className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 >
                   {Object.entries(EVENT_STATUS_LABELS).map(([k, v]) => (
                     <option key={k} value={k}>{v}</option>
@@ -863,7 +866,7 @@ export function AdminEventsTab({
                   value={reqNotes}
                   onChange={(e) => setReqNotes(e.target.value)}
                   placeholder="Notes commerciales internes..."
-                  className="px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                  className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
               <button
@@ -883,7 +886,7 @@ export function AdminEventsTab({
                   setSelectedReq(null);
                   await onRefresh();
                 }}
-                className="px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
+                className="w-full sm:w-auto min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
               >
                 Enregistrer le statut
               </button>
@@ -894,7 +897,7 @@ export function AdminEventsTab({
 
       {canEditContent && (
         <section className="space-y-4">
-          <div className="flex items-center justify-between bg-white border border-black/10 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-black/10 p-4">
             <h2 className="text-base font-bold text-[#1E1B18]">
               Espaces événementiels ({eventSpaces.length})
             </h2>
@@ -916,7 +919,7 @@ export function AdminEventsTab({
                 });
                 setEquipmentText('');
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Ajouter une salle
@@ -924,7 +927,7 @@ export function AdminEventsTab({
           </div>
 
           {editingSpace && (
-            <form onSubmit={handleSaveSpace} className="bg-white border border-[#870B0B]/30 p-5 space-y-4 text-sm">
+            <form onSubmit={handleSaveSpace} className="bg-white border border-[#870B0B]/30 p-4 sm:p-5 space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input
                   type="text"
@@ -938,7 +941,7 @@ export function AdminEventsTab({
                       slug: editingSpace.id ? editingSpace.slug : toSlug(e.target.value),
                     })
                   }
-                  className="px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                  className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
                 <input
                   type="text"
@@ -946,21 +949,21 @@ export function AdminEventsTab({
                   placeholder="slug-salle"
                   value={editingSpace.slug || ''}
                   onChange={(e) => setEditingSpace({ ...editingSpace, slug: toSlug(e.target.value) })}
-                  className="px-3 py-2 border border-black/20 bg-[#FAF7F2] font-mono text-xs"
+                  className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] font-mono text-base sm:text-xs"
                 />
                 <input
                   type="number"
                   placeholder="Surface m² (0 = à confirmer)"
                   value={editingSpace.surfaceSqm ?? 0}
                   onChange={(e) => setEditingSpace({ ...editingSpace, surfaceSqm: Number(e.target.value) })}
-                  className="px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                  className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
                 <input
                   type="number"
                   placeholder="Capacité théâtre (0 = à confirmer)"
                   value={editingSpace.capacityTheater ?? 0}
                   onChange={(e) => setEditingSpace({ ...editingSpace, capacityTheater: Number(e.target.value) })}
-                  className="px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                  className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
               <input
@@ -968,24 +971,24 @@ export function AdminEventsTab({
                 placeholder="URL photo de la salle"
                 value={editingSpace.imageUrl || ''}
                 onChange={(e) => setEditingSpace({ ...editingSpace, imageUrl: e.target.value })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
               <input
                 type="text"
                 placeholder="Équipements (séparés par des virgules)"
                 value={equipmentText}
                 onChange={(e) => setEquipmentText(e.target.value)}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
               <textarea
                 rows={2}
                 placeholder="Description"
                 value={editingSpace.description || ''}
                 onChange={(e) => setEditingSpace({ ...editingSpace, description: e.target.value })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full px-3 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
-              <div className="flex flex-wrap gap-6">
-                <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
+              <div className="flex flex-wrap gap-4 sm:gap-6">
+                <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold cursor-pointer">
                   <input
                     type="checkbox"
                     checked={Boolean(editingSpace.published)}
@@ -994,7 +997,7 @@ export function AdminEventsTab({
                   />
                   Publier cette salle
                 </label>
-                <label className="inline-flex items-center gap-2 font-semibold text-[#8A540D] cursor-pointer">
+                <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold text-[#8A540D] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={Boolean(editingSpace.isDemo)}
@@ -1004,11 +1007,11 @@ export function AdminEventsTab({
                   Contenu de démonstration (isDemo)
                 </label>
               </div>
-              <div className="flex gap-2">
-                <button type="submit" className="px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">
+              <div className="flex flex-wrap gap-2">
+                <button type="submit" className="min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">
                   Enregistrer
                 </button>
-                <button type="button" onClick={() => setEditingSpace(null)} className="px-4 py-2 border border-black/20 text-xs cursor-pointer">
+                <button type="button" onClick={() => setEditingSpace(null)} className="min-h-[42px] px-4 py-2 border border-black/20 text-xs cursor-pointer">
                   Annuler
                 </button>
               </div>
@@ -1017,22 +1020,23 @@ export function AdminEventsTab({
 
           <div className="bg-white border border-black/10 divide-y divide-black/10">
             {eventSpaces.map((sp) => (
-              <div key={sp.id} className="p-4 flex items-center justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-0.5">
+              <div key={sp.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-0.5">
                     <DemoRowBadge isDemo={sp.isDemo} />
                     <p className="font-bold text-sm">{sp.title}</p>
                   </div>
                   <p className="text-xs text-[#5C554E]">{sp.published ? 'Publiée' : 'Masquée'}</p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => {
                       setEditingSpace(sp);
                       setEquipmentText((sp.equipment || []).join(', '));
                     }}
-                    className="p-2 border border-black/15 cursor-pointer"
+                    className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 cursor-pointer"
+                    aria-label="Modifier"
                   >
                     <Edit3 className="w-4 h-4" />
                   </button>
@@ -1043,7 +1047,8 @@ export function AdminEventsTab({
                         await deleteAdminDoc('eventSpaces', sp.id, sp.title, currentStaff);
                         await onRefresh();
                       }}
-                      className="p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      aria-label="Supprimer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -1126,7 +1131,7 @@ export function AdminOffersTab({
                   sortOrder: offers.length + 1,
                 })
               }
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Nouvelle offre
@@ -1148,7 +1153,7 @@ export function AdminOffersTab({
                   sortOrder: offers.length + 1,
                 })
               }
-              className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#870B0B] text-[#870B0B] text-xs font-bold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 border border-[#870B0B] text-[#870B0B] text-xs font-bold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Nouvel article Journal
@@ -1158,14 +1163,14 @@ export function AdminOffersTab({
       </div>
 
       {editing && (
-        <form onSubmit={handleSave} className="bg-white border border-[#870B0B]/30 p-5 space-y-4 text-sm">
+        <form onSubmit={handleSave} className="bg-white border border-[#870B0B]/30 p-4 sm:p-5 space-y-4 text-sm">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs text-[#5C554E] mb-1">Type de contenu</label>
               <select
                 value={editing.kind === 'news' ? 'news' : 'offer'}
                 onChange={(e) => setEditing({ ...editing, kind: e.target.value as 'offer' | 'news' })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               >
                 <option value="offer">Offre / forfait daté</option>
                 <option value="news">Article Journal & actualités</option>
@@ -1184,7 +1189,7 @@ export function AdminOffersTab({
                     slug: editing.id ? editing.slug : toSlug(e.target.value),
                   })
                 }
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -1194,7 +1199,7 @@ export function AdminOffersTab({
                 required
                 value={editing.slug || ''}
                 onChange={(e) => setEditing({ ...editing, slug: toSlug(e.target.value) })}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2] font-mono text-xs"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] font-mono text-base sm:text-xs"
               />
             </div>
           </div>
@@ -1208,7 +1213,7 @@ export function AdminOffersTab({
                   placeholder="Ex. Vie de l’hôtel, Guide pratique..."
                   value={editing.category || ''}
                   onChange={(e) => setEditing({ ...editing, category: e.target.value })}
-                  className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                  className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
               <div>
@@ -1217,7 +1222,7 @@ export function AdminOffersTab({
                   type="date"
                   value={editing.publishedAt || ''}
                   onChange={(e) => setEditing({ ...editing, publishedAt: e.target.value })}
-                  className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                  className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
             </div>
@@ -1225,11 +1230,11 @@ export function AdminOffersTab({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs text-[#5C554E] mb-1">Valable du</label>
-                <input type="date" value={editing.validFrom || ''} onChange={(e) => setEditing({ ...editing, validFrom: e.target.value })} className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]" />
+                <input type="date" value={editing.validFrom || ''} onChange={(e) => setEditing({ ...editing, validFrom: e.target.value })} className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm" />
               </div>
               <div>
                 <label className="block text-xs text-[#5C554E] mb-1">Fin de validité automatique</label>
-                <input type="date" value={editing.validUntil || ''} onChange={(e) => setEditing({ ...editing, validUntil: e.target.value })} className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]" />
+                <input type="date" value={editing.validUntil || ''} onChange={(e) => setEditing({ ...editing, validUntil: e.target.value })} className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm" />
               </div>
             </div>
           )}
@@ -1240,7 +1245,7 @@ export function AdminOffersTab({
               type="text"
               value={editing.imageUrl || ''}
               onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })}
-              className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             />
           </div>
 
@@ -1250,7 +1255,7 @@ export function AdminOffersTab({
             placeholder="Résumé court"
             value={editing.summary || ''}
             onChange={(e) => setEditing({ ...editing, summary: e.target.value })}
-            className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+            className="w-full px-3 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
           />
 
           {editing.kind === 'news' ? (
@@ -1259,7 +1264,7 @@ export function AdminOffersTab({
               placeholder="Corps complet de l’article..."
               value={editing.body || ''}
               onChange={(e) => setEditing({ ...editing, body: e.target.value })}
-              className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="w-full px-3 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             />
           ) : (
             <input
@@ -1267,23 +1272,23 @@ export function AdminOffersTab({
               placeholder="Conditions d’application de l’offre"
               value={editing.conditions || ''}
               onChange={(e) => setEditing({ ...editing, conditions: e.target.value })}
-              className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             />
           )}
 
-          <div className="flex flex-wrap gap-6">
-            <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
+          <div className="flex flex-wrap gap-4 sm:gap-6">
+            <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold cursor-pointer">
               <input type="checkbox" checked={Boolean(editing.published)} onChange={(e) => setEditing({ ...editing, published: e.target.checked })} className="w-4 h-4 accent-[#870B0B]" />
               Publier
             </label>
-            <label className="inline-flex items-center gap-2 font-semibold text-[#8A540D] cursor-pointer">
+            <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold text-[#8A540D] cursor-pointer">
               <input type="checkbox" checked={Boolean(editing.isDemo)} onChange={(e) => setEditing({ ...editing, isDemo: e.target.checked })} className="w-4 h-4 accent-[#DE9433]" />
               Contenu de démonstration (isDemo)
             </label>
           </div>
-          <div className="flex gap-2">
-            <button type="submit" className="px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">Enregistrer</button>
-            <button type="button" onClick={() => setEditing(null)} className="px-4 py-2 border border-black/20 text-xs cursor-pointer">Annuler</button>
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" className="min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">Enregistrer</button>
+            <button type="button" onClick={() => setEditing(null)} className="min-h-[42px] px-4 py-2 border border-black/20 text-xs cursor-pointer">Annuler</button>
           </div>
         </form>
       )}
@@ -1293,8 +1298,8 @@ export function AdminOffersTab({
           <p className="p-6 text-sm text-[#5C554E]">Aucune offre ou article enregistré en base Firestore.</p>
         ) : (
           offers.map((o) => (
-            <div key={o.id} className="p-4 flex items-center justify-between gap-4">
-              <div>
+            <div key={o.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs mb-0.5">
                   <DemoRowBadge isDemo={o.isDemo} />
                   <span className="font-bold uppercase text-[#DE9433]">
@@ -1309,8 +1314,8 @@ export function AdminOffersTab({
                 </p>
               </div>
               {canEdit && (
-                <div className="flex gap-2">
-                  <button type="button" onClick={() => setEditing(o)} className="p-2 border border-black/15 cursor-pointer">
+                <div className="flex gap-2 shrink-0">
+                  <button type="button" onClick={() => setEditing(o)} className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 cursor-pointer" aria-label="Modifier">
                     <Edit3 className="w-4 h-4" />
                   </button>
                   {canDelete && (
@@ -1320,7 +1325,8 @@ export function AdminOffersTab({
                         await deleteAdminDoc('offers', o.id, o.title, currentStaff);
                         await onRefresh();
                       }}
-                      className="p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      aria-label="Supprimer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -1381,7 +1387,7 @@ export function AdminGalleryTab({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between bg-white border border-black/10 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-black/10 p-4">
         <div>
           <h2 className="text-base font-bold">Médiathèque & galerie ({gallery.length})</h2>
           <p className="text-xs text-[#5C554E]">
@@ -1404,7 +1410,7 @@ export function AdminGalleryTab({
                 sortOrder: gallery.length + 1,
               })
             }
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Ajouter un média
@@ -1413,12 +1419,12 @@ export function AdminGalleryTab({
       </div>
 
       {editing && (
-        <form onSubmit={handleSave} className="bg-white border border-[#870B0B]/30 p-5 space-y-4 text-sm">
+        <form onSubmit={handleSave} className="bg-white border border-[#870B0B]/30 p-4 sm:p-5 space-y-4 text-sm">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <select
               value={editing.category || 'facade'}
               onChange={(e) => setEditing({ ...editing, category: e.target.value as GalleryCategory })}
-              className="px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             >
               {Object.entries(GALLERY_CATEGORY_LABELS).map(([k, v]) => (
                 <option key={k} value={k}>{v}</option>
@@ -1427,7 +1433,7 @@ export function AdminGalleryTab({
             <select
               value={editing.mediaType || 'image'}
               onChange={(e) => setEditing({ ...editing, mediaType: e.target.value as 'image' | 'video' })}
-              className="px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             >
               <option value="image">Image (WebP / AVIF / JPG / PNG)</option>
               <option value="video">Vidéo (MP4)</option>
@@ -1438,7 +1444,7 @@ export function AdminGalleryTab({
               placeholder="Titre"
               value={editing.title || ''}
               onChange={(e) => setEditing({ ...editing, title: e.target.value })}
-              className="px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             />
             <input
               type="text"
@@ -1446,7 +1452,7 @@ export function AdminGalleryTab({
               placeholder="Texte alternatif (accessibilité SEO)"
               value={editing.altText || ''}
               onChange={(e) => setEditing({ ...editing, altText: e.target.value })}
-              className="px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             />
           </div>
           <input
@@ -1455,17 +1461,17 @@ export function AdminGalleryTab({
             placeholder="URL du fichier média hébergé (https://... ou /assets/...)"
             value={editing.mediaUrl || ''}
             onChange={(e) => setEditing({ ...editing, mediaUrl: e.target.value })}
-            className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+            className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
           />
           <input
             type="text"
             placeholder="Légende optionnelle"
             value={editing.caption || ''}
             onChange={(e) => setEditing({ ...editing, caption: e.target.value })}
-            className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+            className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
           />
-          <div className="flex flex-wrap gap-6">
-            <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
+          <div className="flex flex-wrap gap-4 sm:gap-6">
+            <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(editing.published)}
@@ -1474,7 +1480,7 @@ export function AdminGalleryTab({
               />
               Publier dans la galerie
             </label>
-            <label className="inline-flex items-center gap-2 font-semibold text-[#8A540D] cursor-pointer">
+            <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold text-[#8A540D] cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(editing.isDemo)}
@@ -1484,11 +1490,11 @@ export function AdminGalleryTab({
               Contenu de démonstration (isDemo)
             </label>
           </div>
-          <div className="flex gap-2">
-            <button type="submit" className="px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" className="min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">
               Enregistrer
             </button>
-            <button type="button" onClick={() => setEditing(null)} className="px-4 py-2 border border-black/20 text-xs cursor-pointer">
+            <button type="button" onClick={() => setEditing(null)} className="min-h-[42px] px-4 py-2 border border-black/20 text-xs cursor-pointer">
               Annuler
             </button>
           </div>
@@ -1500,8 +1506,8 @@ export function AdminGalleryTab({
           <p className="p-6 text-sm text-[#5C554E]">Aucun média enregistré en base Firestore.</p>
         ) : (
           gallery.map((g) => (
-            <div key={g.id} className="p-4 flex items-center justify-between gap-4">
-              <div>
+            <div key={g.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C554E] mb-0.5">
                   <DemoRowBadge isDemo={g.isDemo} />
                   <span>{GALLERY_CATEGORY_LABELS[g.category]}</span>
@@ -1513,12 +1519,13 @@ export function AdminGalleryTab({
                 <p className="font-bold text-sm">{g.title}</p>
               </div>
               {canEdit && (
-                <div className="flex gap-2">
+                <div className="flex gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setEditing(g)}
-                    className="p-2 border border-black/15 cursor-pointer"
+                    className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 cursor-pointer"
                     title="Modifier"
+                    aria-label="Modifier"
                   >
                     <Edit3 className="w-4 h-4" />
                   </button>
@@ -1528,8 +1535,9 @@ export function AdminGalleryTab({
                       await saveGalleryItem(g.id, { ...g, published: !g.published }, currentStaff);
                       await onRefresh();
                     }}
-                    className="p-2 border border-black/15 cursor-pointer"
+                    className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 cursor-pointer"
                     title={g.published ? 'Masquer' : 'Publier'}
+                    aria-label={g.published ? 'Masquer' : 'Publier'}
                   >
                     {g.published ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -1540,7 +1548,8 @@ export function AdminGalleryTab({
                         await deleteAdminDoc('galleryItems', g.id, g.title, currentStaff);
                         await onRefresh();
                       }}
-                      className="p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      aria-label="Supprimer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

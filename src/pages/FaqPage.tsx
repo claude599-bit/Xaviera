@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useHotel } from '../context/HotelContext';
+import { SplitTextReveal } from '../components/CinematicPrimitives';
 import { SeoHead } from '../components/SeoHead';
 
 export function FaqPage() {
@@ -54,15 +55,18 @@ export function FaqPage() {
         canonicalPath="/faq"
       />
 
-      <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="mb-8 border-b border-black/10 pb-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#DE9433] mb-2">
-            Informations pratiques
+      <div className="max-w-[1040px] 2xl:max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-20">
+        <div className="mb-8 sm:mb-10 border-b border-black/10 pb-8 sm:pb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#870B0B] mb-3">
+            Informations pratiques · {settings.district}, {settings.city}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E1B18] mb-3">
-            Questions fréquentes
-          </h1>
-          <p className="text-sm sm:text-base text-[#5C554E]">
+          <SplitTextReveal
+            text="Questions fréquentes"
+            as="h1"
+            immediate
+            className="font-display text-[clamp(2rem,4.5vw,3.75rem)] font-semibold text-[#1E1B18] leading-[1.06] mb-4"
+          />
+          <p className="text-sm sm:text-base text-[#5C554E] leading-relaxed">
             {isDemoMode
               ? 'Questions pratiques de démonstration. Les règles définitives (horaires, acomptes, conditions) sont à confirmer auprès de la réception.'
               : 'Règles d’accueil et informations publiées selon les procédures internes de l’établissement.'}
@@ -74,7 +78,7 @@ export function FaqPage() {
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
-              className={`px-3.5 py-2 text-xs font-semibold border cursor-pointer ${
+              className={`min-h-[42px] px-3.5 py-2 text-xs font-semibold border cursor-pointer ${
                 selectedCategory === 'all'
                   ? 'bg-[#870B0B] text-white border-[#870B0B]'
                   : 'bg-white text-[#1E1B18] border-black/15 hover:border-[#870B0B]'
@@ -87,7 +91,7 @@ export function FaqPage() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 text-xs font-semibold border cursor-pointer ${
+                className={`min-h-[42px] px-3.5 py-2 text-xs font-semibold border cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-[#870B0B] text-white border-[#870B0B]'
                     : 'bg-white text-[#1E1B18] border-black/15 hover:border-[#870B0B]'
@@ -115,13 +119,15 @@ export function FaqPage() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenId(isOpen ? null : faq.id)}
-                    className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 hover:bg-[#FAF7F2] transition-colors cursor-pointer"
+                    className="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 hover:bg-[#FAF7F2] transition-colors cursor-pointer"
                   >
                     <div>
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-[#DE9433] block mb-1">
                         {faq.category}
                       </span>
-                      <span className="text-base font-bold text-[#1E1B18]">{faq.question}</span>
+                      <span className="font-display text-lg sm:text-2xl font-semibold text-[#1E1B18]">
+                        {faq.question}
+                      </span>
                     </div>
                     <ChevronDown
                       className={`w-5 h-5 text-[#870B0B] shrink-0 transition-transform ${
@@ -138,7 +144,7 @@ export function FaqPage() {
                         transition={{ duration: 0.22 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-6 text-sm text-[#3D3732] leading-relaxed whitespace-pre-line">
+                        <div className="px-4 sm:px-6 pb-5 sm:pb-6 text-sm text-[#3D3732] leading-relaxed whitespace-pre-line">
                           {faq.answer}
                           {(faq.isDemo || isDemoMode) && (
                             <p className="text-[11px] font-medium text-[#8A540D] mt-2">

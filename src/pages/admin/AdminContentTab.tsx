@@ -82,9 +82,9 @@ export function AdminContentTab({
   return (
     <div className="space-y-8">
       {/* Pages & SEO */}
-      <section className="bg-white border border-black/10 p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-4">
-          <div className="flex items-center gap-2">
+      <section className="bg-white border border-black/10 p-4 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-black/10 pb-4">
+          <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-base font-bold text-[#1E1B18]">Pages éditoriales & SEO</h2>
             {pageIsDemo && (
               <span className="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-[#DE9433]/20 text-[#8A540D] border border-[#DE9433]/40">
@@ -95,7 +95,7 @@ export function AdminContentTab({
           <select
             value={selectedSlug}
             onChange={(e) => selectPage(e.target.value)}
-            className="px-3 py-2 border border-black/20 bg-[#FAF7F2] text-sm"
+            className="w-full sm:w-auto min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
           >
             {MANAGED_PAGE_SLUGS.map((p) => (
               <option key={p.slug} value={p.slug}>{p.label}</option>
@@ -112,7 +112,7 @@ export function AdminContentTab({
                 required
                 value={pageTitle}
                 onChange={(e) => setPageTitle(e.target.value)}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -121,7 +121,7 @@ export function AdminContentTab({
                 type="text"
                 value={pageSubtitle}
                 onChange={(e) => setPageSubtitle(e.target.value)}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
           </div>
@@ -132,7 +132,7 @@ export function AdminContentTab({
               required
               value={pageBody}
               onChange={(e) => setPageBody(e.target.value)}
-              className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+              className="w-full px-3 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -143,7 +143,7 @@ export function AdminContentTab({
                 maxLength={120}
                 value={seoTitle}
                 onChange={(e) => setSeoTitle(e.target.value)}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
             <div>
@@ -153,13 +153,13 @@ export function AdminContentTab({
                 maxLength={240}
                 value={seoDesc}
                 onChange={(e) => setSeoDesc(e.target.value)}
-                className="w-full px-3 py-2 border border-black/20 bg-[#FAF7F2]"
+                className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
               />
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <div className="flex flex-wrap gap-6">
-              <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
+            <div className="flex flex-wrap gap-4 sm:gap-6">
+              <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold cursor-pointer">
                 <input
                   type="checkbox"
                   checked={pagePublished}
@@ -168,7 +168,7 @@ export function AdminContentTab({
                 />
                 Contenu publié
               </label>
-              <label className="inline-flex items-center gap-2 font-semibold text-[#8A540D] cursor-pointer">
+              <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold text-[#8A540D] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={pageIsDemo}
@@ -179,7 +179,7 @@ export function AdminContentTab({
               </label>
             </div>
             {canEdit && (
-              <button type="submit" className="px-5 py-2.5 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">
+              <button type="submit" className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">
                 Enregistrer la page
               </button>
             )}
@@ -188,14 +188,14 @@ export function AdminContentTab({
       </section>
 
       {/* FAQ */}
-      <section className="bg-white border border-black/10 p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-black/10 pb-4">
+      <section className="bg-white border border-black/10 p-4 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
           <h2 className="text-base font-bold text-[#1E1B18]">Questions fréquentes ({faqs.length})</h2>
           {canEdit && (
             <button
               type="button"
               onClick={() => setEditingFaq({ category: 'Séjour', question: '', answer: '', published: false, isDemo: false, sortOrder: faqs.length + 1 })}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Ajouter une question
@@ -232,7 +232,7 @@ export function AdminContentTab({
               placeholder="Catégorie (ex. Arrivée & départ)"
               value={editingFaq.category || ''}
               onChange={(e) => setEditingFaq({ ...editingFaq, category: e.target.value })}
-              className="w-full px-3 py-2 border border-black/20 bg-white"
+              className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-white text-base sm:text-sm"
             />
             <input
               type="text"
@@ -240,7 +240,7 @@ export function AdminContentTab({
               placeholder="Question"
               value={editingFaq.question || ''}
               onChange={(e) => setEditingFaq({ ...editingFaq, question: e.target.value })}
-              className="w-full px-3 py-2 border border-black/20 bg-white"
+              className="w-full min-h-[42px] px-3 py-2 border border-black/20 bg-white text-base sm:text-sm"
             />
             <textarea
               rows={3}
@@ -248,10 +248,10 @@ export function AdminContentTab({
               placeholder="Réponse officielle validée"
               value={editingFaq.answer || ''}
               onChange={(e) => setEditingFaq({ ...editingFaq, answer: e.target.value })}
-              className="w-full px-3 py-2 border border-black/20 bg-white"
+              className="w-full px-3 py-2.5 border border-black/20 bg-white text-base sm:text-sm"
             />
-            <div className="flex flex-wrap gap-6">
-              <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
+            <div className="flex flex-wrap gap-4 sm:gap-6">
+              <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(editingFaq.published)}
@@ -260,7 +260,7 @@ export function AdminContentTab({
                 />
                 Publier cette question
               </label>
-              <label className="inline-flex items-center gap-2 font-semibold text-[#8A540D] cursor-pointer">
+              <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold text-[#8A540D] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(editingFaq.isDemo)}
@@ -270,18 +270,18 @@ export function AdminContentTab({
                 Contenu démo (isDemo)
               </label>
             </div>
-            <div className="flex gap-2">
-              <button type="submit" className="px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">Enregistrer</button>
-              <button type="button" onClick={() => setEditingFaq(null)} className="px-4 py-2 border border-black/20 text-xs cursor-pointer">Annuler</button>
+            <div className="flex flex-wrap gap-2">
+              <button type="submit" className="min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">Enregistrer</button>
+              <button type="button" onClick={() => setEditingFaq(null)} className="min-h-[42px] px-4 py-2 border border-black/20 text-xs cursor-pointer">Annuler</button>
             </div>
           </form>
         )}
 
         <div className="divide-y divide-black/10">
           {faqs.map((f) => (
-            <div key={f.id} className="py-3 flex items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2 text-xs text-[#5C554E] mb-0.5">
+            <div key={f.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C554E] mb-0.5">
                   {f.isDemo && (
                     <span className="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-[#DE9433]/20 text-[#8A540D] border border-[#DE9433]/40">
                       DEMO
@@ -292,8 +292,8 @@ export function AdminContentTab({
                 <p className="font-bold text-sm">{f.question}</p>
               </div>
               {canEdit && (
-                <div className="flex gap-2">
-                  <button type="button" onClick={() => setEditingFaq(f)} className="p-2 border border-black/15 cursor-pointer">
+                <div className="flex gap-2 shrink-0">
+                  <button type="button" onClick={() => setEditingFaq(f)} className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 cursor-pointer" aria-label="Modifier">
                     <Edit3 className="w-4 h-4" />
                   </button>
                   {canDelete && (
@@ -303,7 +303,8 @@ export function AdminContentTab({
                         await deleteAdminDoc('faqs', f.id, f.question, currentStaff);
                         await onRefresh();
                       }}
-                      className="p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      aria-label="Supprimer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -316,8 +317,8 @@ export function AdminContentTab({
       </section>
 
       {/* Témoignages */}
-      <section className="bg-white border border-black/10 p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-black/10 pb-4">
+      <section className="bg-white border border-black/10 p-4 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
           <div>
             <h2 className="text-base font-bold text-[#1E1B18]">Témoignages ({testimonials.length})</h2>
             <p className="text-xs text-[#5C554E]">
@@ -328,7 +329,7 @@ export function AdminContentTab({
             <button
               type="button"
               onClick={() => setEditingTesti({ authorName: '', quote: '', verifiedByManagement: false, published: false, isDemo: false, sortOrder: testimonials.length + 1 })}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Ajouter un témoignage
@@ -362,36 +363,36 @@ export function AdminContentTab({
             className="bg-[#FAF7F2] border border-black/10 p-4 space-y-3 text-sm"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input type="text" required placeholder="Nom du client" value={editingTesti.authorName || ''} onChange={(e) => setEditingTesti({ ...editingTesti, authorName: e.target.value })} className="px-3 py-2 border border-black/20 bg-white" />
-              <input type="text" placeholder="Contexte (ex. Séjour professionnel)" value={editingTesti.authorContext || ''} onChange={(e) => setEditingTesti({ ...editingTesti, authorContext: e.target.value })} className="px-3 py-2 border border-black/20 bg-white" />
+              <input type="text" required placeholder="Nom du client" value={editingTesti.authorName || ''} onChange={(e) => setEditingTesti({ ...editingTesti, authorName: e.target.value })} className="min-h-[42px] px-3 py-2 border border-black/20 bg-white text-base sm:text-sm" />
+              <input type="text" placeholder="Contexte (ex. Séjour professionnel)" value={editingTesti.authorContext || ''} onChange={(e) => setEditingTesti({ ...editingTesti, authorContext: e.target.value })} className="min-h-[42px] px-3 py-2 border border-black/20 bg-white text-base sm:text-sm" />
             </div>
-            <textarea rows={2} required placeholder="Citation exacte" value={editingTesti.quote || ''} onChange={(e) => setEditingTesti({ ...editingTesti, quote: e.target.value })} className="w-full px-3 py-2 border border-black/20 bg-white" />
-            <div className="flex flex-wrap gap-6">
-              <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
+            <textarea rows={2} required placeholder="Citation exacte" value={editingTesti.quote || ''} onChange={(e) => setEditingTesti({ ...editingTesti, quote: e.target.value })} className="w-full px-3 py-2.5 border border-black/20 bg-white text-base sm:text-sm" />
+            <div className="flex flex-wrap gap-4 sm:gap-6">
+              <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold cursor-pointer">
                 <input type="checkbox" checked={Boolean(editingTesti.verifiedByManagement)} onChange={(e) => setEditingTesti({ ...editingTesti, verifiedByManagement: e.target.checked })} className="w-4 h-4 accent-[#870B0B]" />
                 Vérifié & autorisé par écrit
               </label>
-              <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
+              <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold cursor-pointer">
                 <input type="checkbox" checked={Boolean(editingTesti.published)} onChange={(e) => setEditingTesti({ ...editingTesti, published: e.target.checked })} className="w-4 h-4 accent-[#870B0B]" />
                 Publier
               </label>
-              <label className="inline-flex items-center gap-2 font-semibold text-[#8A540D] cursor-pointer">
+              <label className="inline-flex items-center gap-2 min-h-[36px] font-semibold text-[#8A540D] cursor-pointer">
                 <input type="checkbox" checked={Boolean(editingTesti.isDemo)} onChange={(e) => setEditingTesti({ ...editingTesti, isDemo: e.target.checked })} className="w-4 h-4 accent-[#DE9433]" />
                 Contenu démo (isDemo)
               </label>
             </div>
-            <div className="flex gap-2">
-              <button type="submit" className="px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">Enregistrer</button>
-              <button type="button" onClick={() => setEditingTesti(null)} className="px-4 py-2 border border-black/20 text-xs cursor-pointer">Annuler</button>
+            <div className="flex flex-wrap gap-2">
+              <button type="submit" className="min-h-[42px] px-4 py-2 bg-[#870B0B] text-white text-xs font-bold cursor-pointer">Enregistrer</button>
+              <button type="button" onClick={() => setEditingTesti(null)} className="min-h-[42px] px-4 py-2 border border-black/20 text-xs cursor-pointer">Annuler</button>
             </div>
           </form>
         )}
 
         <div className="divide-y divide-black/10">
           {testimonials.map((t) => (
-            <div key={t.id} className="py-3 flex items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2">
+            <div key={t.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
                   {t.isDemo && (
                     <span className="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-[#DE9433]/20 text-[#8A540D] border border-[#DE9433]/40">
                       DEMO
@@ -399,11 +400,11 @@ export function AdminContentTab({
                   )}
                   <p className="font-bold text-sm">{t.authorName}</p>
                 </div>
-                <p className="text-xs text-[#5C554E] line-clamp-1">{t.quote}</p>
+                <p className="text-xs text-[#5C554E] line-clamp-2 sm:line-clamp-1">{t.quote}</p>
               </div>
               {canEdit && (
-                <div className="flex gap-2">
-                  <button type="button" onClick={() => setEditingTesti(t)} className="p-2 border border-black/15 cursor-pointer">
+                <div className="flex gap-2 shrink-0">
+                  <button type="button" onClick={() => setEditingTesti(t)} className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 cursor-pointer" aria-label="Modifier">
                     <Edit3 className="w-4 h-4" />
                   </button>
                   {canDelete && (
@@ -413,7 +414,8 @@ export function AdminContentTab({
                         await deleteAdminDoc('testimonials', t.id, t.authorName, currentStaff);
                         await onRefresh();
                       }}
-                      className="p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 border border-black/15 text-[#870B0B] cursor-pointer"
+                      aria-label="Supprimer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

@@ -2,23 +2,27 @@
 
 @theme {
   --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --color-burgundy: #870B0B;
-  --color-burgundy-deep: #620606;
+  --color-burgundy-deep: #5C0606;
   --color-gold: #DE9433;
+  --color-gold-champagne: #E8C58E;
   --color-ivory: #FAF7F2;
   --color-stone-warm: #EFEAE1;
+  --color-obsidian: #14110F;
   --color-charcoal: #1E1B18;
   --color-stone-muted: #5C554E;
 }
 
 :root {
   --brand-burgundy: #870B0B;
-  --brand-burgundy-dark: #620606;
+  --brand-burgundy-dark: #5C0606;
   --brand-gold: #DE9433;
   --brand-gold-soft: #F5E6CF;
   --surface-ivory: #FAF7F2;
   --surface-paper: #FFFFFF;
   --surface-stone: #EFEAE1;
+  --surface-obsidian: #14110F;
   --ink-charcoal: #1E1B18;
   --ink-muted: #5C554E;
   --border-hairline: rgba(30, 27, 24, 0.11);
@@ -26,10 +30,36 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   background-color: var(--surface-ivory);
   color: var(--ink-charcoal);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -59,8 +89,47 @@ html {
   outline-offset: 2px;
 }
 
-/* Subtle architectural X motif background pattern */
+/* Subtle architectural dot / diamond rhythm */
 .motif-xaviera-subtle {
-  background-image: radial-gradient(circle at 1px 1px, rgba(135, 11, 11, 0.06) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(135, 11, 11, 0.055) 1px, transparent 0);
+  background-size: 30px 30px;
+}
+
+/* Subtle architectural linen/grain depth on dark cinema bands */
+.motif-obsidian-grain {
+  background-image: radial-gradient(circle at 1px 1px, rgba(222, 148, 51, 0.07) 1px, transparent 0);
   background-size: 28px 28px;
+}
+
+/* Cinematic slow zoom for hero images when no reduced motion */
+@keyframes kenburnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburnsSlow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns {
+    animation: none;
+  }
+}
+
+/* Luxury image zoom utility inside masked frames */
+.media-zoom-hover img {
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .media-zoom-hover img,
+.media-zoom-hover:hover img {
+  transform: scale(1.05);
 }

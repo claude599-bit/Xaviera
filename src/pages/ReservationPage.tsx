@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Calendar,
@@ -13,16 +13,31 @@ import { DEMO_RATE_DISCLAIMER } from '../lib/constants';
 import { reservationFormSchema } from '../lib/validation';
 import { submitReservationRequestAtomically } from '../lib/firestorePublic';
 import { PreferredContact } from '../types/hotel';
+import { SplitTextReveal } from '../components/CinematicPrimitives';
 import { SeoHead } from '../components/SeoHead';
+
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function computeTodayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-function computeTomorrowIso(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
+function addDaysIso(baseIso: string, days: number): string {
+  const d = new Date(`${baseIso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return computeTodayIso();
+  d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
+}
+
+function resolveInitialDates(rawArrivee: string | null, rawDepart: string | null) {
+  const today = computeTodayIso();
+  const validIn =
+    rawArrivee && ISO_DATE_RE.test(rawArrivee) && rawArrivee >= today ? rawArrivee : today;
+  const validOut =
+    rawDepart && ISO_DATE_RE.test(rawDepart) && rawDepart > validIn
+      ? rawDepart
+      : addDaysIso(validIn, 1);
+  return { validIn, validOut };
 }
 
 function computeNights(checkIn: string, checkOut: string): number {
@@ -35,14 +50,48 @@ function computeNights(checkIn: string, checkOut: string): number {
 export function ReservationPage() {
   const { rooms, settings, isDemoMode } = useHotel();
   const [searchParams] = useSearchParams();
+  const searchParamsKey = searchParams.toString();
+
+  const initialDates = resolveInitialDates(
+    searchParams.get('arrivee'),
+    searchParams.get('depart')
+  );
+  const rawAdults = Number(searchParams.get('adultes'));
+  const initialAdults =
+    Number.isFinite(rawAdults) && rawAdults >= 1
+      ? Math.min(Math.floor(rawAdults), settings.maxGuestsPerRequest)
+      : 1;
   const preselectedSlug = searchParams.get('chambre') || '';
 
-  const [checkIn, setCheckIn] = useState(computeTodayIso);
-  const [checkOut, setCheckOut] = useState(computeTomorrowIso);
-  const [adults, setAdults] = useState(1);
+  const [checkIn, setCheckIn] = useState(initialDates.validIn);
+  const [checkOut, setCheckOut] = useState(initialDates.validOut);
+  const [adults, setAdults] = useState(initialAdults);
   const [children, setChildren] = useState(0);
   const [roomsCount, setRoomsCount] = useState(1);
   const [roomCategorySlug, setRoomCategorySlug] = useState(preselectedSlug);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParamsKey);
+    const arrivee = params.get('arrivee');
+    const depart = params.get('depart');
+    const adultes = params.get('adultes');
+    const chambre = params.get('chambre');
+
+    if (arrivee || depart) {
+      const nextDates = resolveInitialDates(arrivee, depart);
+      setCheckIn(nextDates.validIn);
+      setCheckOut(nextDates.validOut);
+    }
+    if (adultes) {
+      const parsedAdults = Number(adultes);
+      if (Number.isFinite(parsedAdults) && parsedAdults >= 1) {
+        setAdults(Math.min(Math.floor(parsedAdults), settings.maxGuestsPerRequest));
+      }
+    }
+    if (chambre !== null) {
+      setRoomCategorySlug(chambre);
+    }
+  }, [searchParamsKey, settings.maxGuestsPerRequest]);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -204,7 +253,7 @@ export function ReservationPage() {
                 <p className="text-xs font-bold uppercase tracking-widest text-[#DE9433]">
                   Demande de réservation — En attente de confirmation
                 </p>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E1B18] mt-1">
+                <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#1E1B18] mt-1">
                   Référence dossier :{' '}
                   <span className="text-[#870B0B] tabular-nums">{confirmedRef}</span>
                 </h1>
@@ -288,22 +337,25 @@ export function ReservationPage() {
         canonicalPath="/reservation"
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="max-w-2xl mb-10 border-b border-black/10 pb-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#DE9433] mb-2">
-            Réception directe
+      <div className="max-w-[1360px] 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-20">
+        <div className="max-w-2xl mb-8 sm:mb-12 border-b border-black/10 pb-8 sm:pb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#870B0B] mb-3">
+            Réception directe · {settings.district}, {settings.city}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E1B18] mb-3">
-            Demande de réservation
-          </h1>
+          <SplitTextReveal
+            text="Demande de réservation"
+            as="h1"
+            immediate
+            className="font-display text-[clamp(2rem,4.5vw,3.75rem)] font-semibold text-[#1E1B18] leading-[1.06] mb-4"
+          />
           <p className="text-sm sm:text-base text-[#5C554E] leading-relaxed">
             Complétez les informations de votre séjour. Notre équipe vérifie la disponibilité auprès du service réception et vous adresse une confirmation officielle.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Colonne Formulaire */}
-          <div className="lg:col-span-8 space-y-8">
+          <div className="lg:col-span-8 space-y-6 sm:space-y-8">
             {submitError && (
               <div
                 role="alert"
@@ -315,12 +367,12 @@ export function ReservationPage() {
             )}
 
             {/* Étape 1 : Dates et composition */}
-            <section className="bg-white border border-black/10 p-6 sm:p-8 space-y-5">
-              <h2 className="text-lg font-bold text-[#1E1B18] border-b border-black/10 pb-3">
+            <section className="bg-white border border-black/10 p-5 sm:p-8 space-y-5">
+              <h2 className="font-display text-2xl font-semibold text-[#1E1B18] border-b border-black/10 pb-3">
                 01. Dates et composition du séjour
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label htmlFor="res-checkin" className="block text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-1.5">
                     Date d’arrivée *
@@ -332,7 +384,7 @@ export function ReservationPage() {
                     value={checkIn}
                     onChange={(e) => setCheckIn(e.target.value)}
                     required
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                   />
                   {fieldErrors.checkIn && (
                     <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.checkIn}</p>
@@ -350,7 +402,7 @@ export function ReservationPage() {
                     value={checkOut}
                     onChange={(e) => setCheckOut(e.target.value)}
                     required
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                   />
                   {fieldErrors.checkOut && (
                     <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.checkOut}</p>
@@ -358,7 +410,7 @@ export function ReservationPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
                 <div>
                   <label htmlFor="res-adults" className="block text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-1.5">
                     Adultes *
@@ -371,7 +423,7 @@ export function ReservationPage() {
                     value={adults}
                     onChange={(e) => setAdults(Number(e.target.value))}
                     required
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                   />
                   {fieldErrors.adults && (
                     <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.adults}</p>
@@ -389,7 +441,7 @@ export function ReservationPage() {
                     max={settings.maxGuestsPerRequest}
                     value={children}
                     onChange={(e) => setChildren(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                   />
                 </div>
 
@@ -405,7 +457,7 @@ export function ReservationPage() {
                     value={roomsCount}
                     onChange={(e) => setRoomsCount(Number(e.target.value))}
                     required
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                   />
                   {fieldErrors.roomsCount && (
                     <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.roomsCount}</p>
@@ -422,7 +474,7 @@ export function ReservationPage() {
                     id="res-category"
                     value={roomCategorySlug}
                     onChange={(e) => setRoomCategorySlug(e.target.value)}
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                   >
                     <option value="">À préciser avec la réception</option>
                     {rooms.map((r) => (
@@ -441,8 +493,8 @@ export function ReservationPage() {
             </section>
 
             {/* Étape 2 : Coordonnées */}
-            <section className="bg-white border border-black/10 p-6 sm:p-8 space-y-5">
-              <h2 className="text-lg font-bold text-[#1E1B18] border-b border-black/10 pb-3">
+            <section className="bg-white border border-black/10 p-5 sm:p-8 space-y-5">
+              <h2 className="font-display text-2xl font-semibold text-[#1E1B18] border-b border-black/10 pb-3">
                 02. Vos coordonnées
               </h2>
 
@@ -458,7 +510,7 @@ export function ReservationPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label htmlFor="res-fullname" className="block text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-1.5">
                     Nom complet *
@@ -470,7 +522,7 @@ export function ReservationPage() {
                     onChange={(e) => setFullName(e.target.value)}
                     required
                     placeholder="Prénom et nom"
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                   />
                   {fieldErrors.fullName && (
                     <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.fullName}</p>
@@ -488,7 +540,7 @@ export function ReservationPage() {
                     onChange={(e) => setPhone(e.target.value)}
                     required
                     placeholder="+237 6..."
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm tabular-nums"
                   />
                   {fieldErrors.phone && (
                     <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.phone}</p>
@@ -496,7 +548,7 @@ export function ReservationPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label htmlFor="res-email" className="block text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-1.5">
                     Adresse email *
@@ -508,7 +560,7 @@ export function ReservationPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     placeholder="nom@exemple.com"
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                   />
                   {fieldErrors.email && (
                     <p className="text-xs text-[#870B0B] mt-1">{fieldErrors.email}</p>
@@ -524,7 +576,7 @@ export function ReservationPage() {
                     type="text"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                   />
                 </div>
               </div>
@@ -533,7 +585,7 @@ export function ReservationPage() {
                 <span className="block text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-2">
                   Préférence de contact *
                 </span>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2.5 sm:gap-3">
                   {(
                     [
                       { value: 'telephone', label: 'Téléphone' },
@@ -543,7 +595,7 @@ export function ReservationPage() {
                   ).map((opt) => (
                     <label
                       key={opt.value}
-                      className={`inline-flex items-center gap-2 px-4 py-2 border text-xs font-semibold cursor-pointer ${
+                      className={`min-h-[44px] inline-flex items-center gap-2 px-4 py-2 border text-xs font-semibold cursor-pointer ${
                         preferredContact === opt.value
                           ? 'bg-[#870B0B] text-white border-[#870B0B]'
                           : 'bg-[#FAF7F2] text-[#1E1B18] border-black/15'
@@ -574,7 +626,7 @@ export function ReservationPage() {
                   value={specialRequests}
                   onChange={(e) => setSpecialRequests(e.target.value)}
                   placeholder="Heure d’arrivée estimée, besoin particulier, précisions sur le séjour..."
-                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-sm"
+                  className="w-full px-3.5 py-2.5 border border-black/20 bg-[#FAF7F2] text-base sm:text-sm"
                 />
               </div>
 
@@ -584,7 +636,7 @@ export function ReservationPage() {
                     type="checkbox"
                     checked={privacyAccepted}
                     onChange={(e) => setPrivacyAccepted(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 accent-[#870B0B]"
+                    className="mt-0.5 w-4 h-4 accent-[#870B0B] shrink-0"
                   />
                   <span>
                     J’accepte que mes informations soient traitées par {settings.hotelName} uniquement pour étudier ma demande de séjour, conformément à la{' '}
@@ -602,7 +654,7 @@ export function ReservationPage() {
           </div>
 
           {/* Colonne Récapitulatif */}
-          <aside className="lg:col-span-4 bg-white border border-black/10 p-6 sm:p-8 sticky top-28 space-y-5">
+          <aside className="lg:col-span-4 bg-white border border-black/10 p-5 sm:p-8 lg:sticky lg:top-24 space-y-5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#DE9433]">
               <Calendar className="w-4 h-4" />
               03. Récapitulatif
@@ -664,7 +716,7 @@ export function ReservationPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#870B0B] text-white text-sm font-bold hover:bg-[#620606] disabled:opacity-60 transition-colors cursor-pointer"
+              className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#870B0B] text-white text-sm font-bold hover:bg-[#620606] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {submitting ? 'Transmission en cours...' : 'Envoyer la demande'}
               <ArrowRight className="w-4 h-4" />
@@ -675,7 +727,7 @@ export function ReservationPage() {
                 href={whatsappInquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-black/20 text-xs font-semibold text-[#1E1B18] hover:border-[#870B0B]"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-black/20 text-xs font-semibold text-[#1E1B18] hover:border-[#870B0B]"
               >
                 <MessageCircle className="w-4 h-4 text-[#870B0B]" />
                 Renseignements WhatsApp préremplis

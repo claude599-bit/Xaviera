@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
+  ArrowRight,
   Users,
   Maximize2,
   BedDouble,
@@ -16,13 +17,24 @@ import {
 import { useHotel } from '../context/HotelContext';
 import { DEMO_RATE_DISCLAIMER, DEMO_ROOM_TAG } from '../lib/constants';
 import { ArchitecturalMedia } from '../components/ArchitecturalMedia';
+import { SplitTextReveal } from '../components/CinematicPrimitives';
 import { SeoHead } from '../components/SeoHead';
 
 export function RoomDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { rooms, settings, isDemoMode, loading } = useHotel();
+  const touchStartX = useRef<number | null>(null);
 
-  const room = rooms.find((r) => r.slug === slug);
+  const currentIdx = rooms.findIndex((r) => r.slug === slug);
+  const room = currentIdx >= 0 ? rooms[currentIdx] : undefined;
+  const prevRoom =
+    rooms.length > 1 && currentIdx >= 0
+      ? rooms[(currentIdx - 1 + rooms.length) % rooms.length]
+      : null;
+  const nextRoom =
+    rooms.length > 1 && currentIdx >= 0
+      ? rooms[(currentIdx + 1) % rooms.length]
+      : null;
 
   const photos = useMemo(() => {
     if (!room) return [];
@@ -57,7 +69,7 @@ export function RoomDetailPage() {
 
   if (loading) {
     return (
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-16">
         <div className="h-96 bg-white border border-black/10 animate-pulse" />
       </div>
     );
@@ -65,8 +77,8 @@ export function RoomDetailPage() {
 
   if (!room) {
     return (
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <h1 className="text-2xl font-bold text-[#1E1B18] mb-3">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-24 text-center">
+        <h1 className="font-display text-3xl font-semibold text-[#1E1B18] mb-3">
           Catégorie introuvable ou non publiée
         </h1>
         <p className="text-sm text-[#5C554E] mb-6">
@@ -74,7 +86,7 @@ export function RoomDetailPage() {
         </p>
         <Link
           to="/chambres"
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#870B0B] text-white text-sm font-bold"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#870B0B] text-white text-xs font-bold uppercase tracking-wider"
         >
           <ArrowLeft className="w-4 h-4" />
           Retour aux chambres
@@ -94,18 +106,42 @@ export function RoomDetailPage() {
         canonicalPath={`/chambres/${room.slug}`}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-        <Link
-          to="/chambres"
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5C554E] hover:text-[#870B0B] mb-6"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          Toutes les catégories
-        </Link>
+      <div className="max-w-[1360px] 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 lg:py-16">
+        {/* Fil d'ariane + sélecteur rapide entre catégories */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8 pb-4 sm:pb-5 border-b border-black/10">
+          <Link
+            to="/chambres"
+            className="inline-flex items-center gap-2 min-h-[40px] text-xs font-bold uppercase tracking-wider text-[#5C554E] hover:text-[#870B0B] shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Toutes les catégories
+          </Link>
+
+          {rooms.length > 1 && (
+            <nav
+              aria-label="Changer de chambre"
+              className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap"
+            >
+              {rooms.map((r) => (
+                <Link
+                  key={r.id}
+                  to={`/chambres/${r.slug}`}
+                  className={`shrink-0 min-h-[40px] inline-flex items-center px-3 py-1.5 text-[11px] font-semibold border transition-colors whitespace-nowrap ${
+                    r.slug === room.slug
+                      ? 'bg-[#870B0B] text-white border-[#870B0B]'
+                      : 'bg-white text-[#1E1B18] border-black/15 hover:border-[#870B0B]'
+                  }`}
+                >
+                  {r.title}
+                </Link>
+              ))}
+            </nav>
+          )}
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-5">
-            <div className="relative group">
+            <div className="relative group" data-cursor="Agrandir">
               <button
                 type="button"
                 onClick={() => activePhoto && setLightboxOpen(true)}
@@ -125,7 +161,7 @@ export function RoomDetailPage() {
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-[#1E1B18]/85 text-white px-3 py-1.5 text-xs font-semibold hover:bg-[#870B0B] transition-colors cursor-pointer"
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-[#14110F]/85 text-white px-3.5 py-2 text-xs font-semibold hover:bg-[#870B0B] transition-colors cursor-pointer"
                 >
                   <Expand className="w-3.5 h-3.5" />
                   Agrandir ({selectedIdx + 1}/{Math.max(photos.length, 1)})
@@ -157,26 +193,30 @@ export function RoomDetailPage() {
               </div>
             )}
 
-            <div className="bg-white border border-black/10 p-8 space-y-5">
+            <div className="bg-white border border-black/10 p-5 sm:p-8 lg:p-10 space-y-6">
               {isRoomDemo && (
                 <div className="bg-[#DE9433]/10 border border-[#DE9433]/35 px-4 py-2.5 text-xs font-semibold text-[#8A540D]">
                   {DEMO_ROOM_TAG}
                 </div>
               )}
 
-              <h2 className="text-lg font-bold text-[#1E1B18]">Description détaillée</h2>
-              <p className="text-sm sm:text-base text-[#3D3732] leading-relaxed whitespace-pre-line">
-                {room.description}
-              </p>
+              <div>
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E1B18] mb-3">
+                  Atmosphère & présentation
+                </h2>
+                <p className="text-sm sm:text-base text-[#3D3732] leading-relaxed whitespace-pre-line">
+                  {room.description}
+                </p>
+              </div>
 
               {room.amenities.length > 0 && (
-                <div className="pt-5 border-t border-black/10">
-                  <h3 className="text-sm font-bold text-[#1E1B18] mb-3">
+                <div className="pt-6 border-t border-black/10">
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-[#870B0B] mb-4">
                     {isRoomDemo ? 'Équipements indicatifs (à valider)' : 'Équipements confirmés'}
                   </h3>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#3D3732]">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#3D3732]">
                     {room.amenities.map((eq, idx) => (
-                      <li key={idx} className="flex items-center gap-2">
+                      <li key={idx} className="flex items-center gap-2.5">
                         <Check className="w-4 h-4 text-[#870B0B] shrink-0" />
                         <span>{eq}</span>
                       </li>
@@ -186,8 +226,10 @@ export function RoomDetailPage() {
               )}
 
               {room.conditions && (
-                <div className="pt-5 border-t border-black/10">
-                  <h3 className="text-sm font-bold text-[#1E1B18] mb-2">Conditions</h3>
+                <div className="pt-6 border-t border-black/10">
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-[#5C554E] mb-2">
+                    Conditions
+                  </h3>
                   <p className="text-sm text-[#5C554E] leading-relaxed whitespace-pre-line">
                     {room.conditions}
                   </p>
@@ -196,23 +238,26 @@ export function RoomDetailPage() {
             </div>
           </div>
 
-          <aside className="lg:col-span-5 bg-white border border-black/10 p-8 sticky top-28 space-y-6">
+          <aside className="lg:col-span-5 bg-white border border-black/10 p-5 sm:p-8 lg:p-10 lg:sticky lg:top-24 space-y-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#DE9433] mb-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#DE9433] mb-2">
                 Fiche hébergement
               </p>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E1B18] mb-3">
-                {room.title}
-              </h1>
+              <SplitTextReveal
+                text={room.title}
+                as="h1"
+                immediate
+                className="font-display text-[clamp(1.75rem,3.5vw,2.6rem)] font-semibold text-[#1E1B18] leading-[1.08] mb-3"
+              />
               <p className="text-sm text-[#5C554E] leading-relaxed">
                 {room.shortDescription}
               </p>
             </div>
 
             <dl className="divide-y divide-black/10 border-y border-black/10 text-sm">
-              <div className="py-3 flex items-center justify-between">
+              <div className="py-3.5 flex flex-wrap items-center justify-between gap-2">
                 <dt className="text-[#5C554E] inline-flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#870B0B]" />
+                  <Users className="w-4 h-4 text-[#870B0B] shrink-0" />
                   Capacité
                 </dt>
                 <dd className="font-semibold tabular-nums">
@@ -221,27 +266,27 @@ export function RoomDetailPage() {
                 </dd>
               </div>
               {room.surfaceSqm ? (
-                <div className="py-3 flex items-center justify-between">
+                <div className="py-3.5 flex flex-wrap items-center justify-between gap-2">
                   <dt className="text-[#5C554E] inline-flex items-center gap-2">
-                    <Maximize2 className="w-4 h-4 text-[#DE9433]" />
+                    <Maximize2 className="w-4 h-4 text-[#DE9433] shrink-0" />
                     Surface
                   </dt>
                   <dd className="font-semibold tabular-nums">{room.surfaceSqm} m²</dd>
                 </div>
               ) : null}
               {room.bedType ? (
-                <div className="py-3 flex items-center justify-between">
+                <div className="py-3.5 flex flex-wrap items-center justify-between gap-2">
                   <dt className="text-[#5C554E] inline-flex items-center gap-2">
-                    <BedDouble className="w-4 h-4 text-[#5C554E]" />
+                    <BedDouble className="w-4 h-4 text-[#5C554E] shrink-0" />
                     Literie
                   </dt>
                   <dd className="font-semibold">{room.bedType}</dd>
                 </div>
               ) : null}
-              <div className="py-3 flex items-center justify-between gap-4">
+              <div className="py-3.5 flex flex-wrap items-center justify-between gap-4">
                 <dt className="text-[#5C554E]">Tarif indicatif</dt>
                 <dd className="text-right">
-                  <span className="font-bold text-[#870B0B] tabular-nums block">
+                  <span className="font-bold text-[#870B0B] tabular-nums block text-base">
                     {room.priceIndicative
                       ? `${room.priceIndicative} ${room.priceCurrency || 'FCFA'}`
                       : 'Sur demande'}
@@ -258,10 +303,10 @@ export function RoomDetailPage() {
             <div className="space-y-3">
               <Link
                 to={`/reservation?chambre=${encodeURIComponent(room.slug)}`}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#870B0B] text-white text-sm font-bold hover:bg-[#620606] transition-colors"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#870B0B] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#5C0606] transition-colors"
               >
                 <CalendarCheck className="w-4 h-4" />
-                Demander cette catégorie
+                Réserver cette catégorie
               </Link>
               <p className="text-xs text-[#5C554E] leading-relaxed">
                 La disponibilité réelle et le tarif définitif sont confirmés par la réception après traitement de votre demande.
@@ -269,6 +314,47 @@ export function RoomDetailPage() {
             </div>
           </aside>
         </div>
+
+        {/* Navigation vers la chambre précédente / suivante */}
+        {(prevRoom || nextRoom) && (
+          <div className="mt-16 pt-10 border-t border-black/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {prevRoom ? (
+              <Link
+                to={`/chambres/${prevRoom.slug}`}
+                className="bg-white border border-black/10 p-6 flex items-center justify-between gap-4 hover:border-[#870B0B] transition-colors group"
+              >
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C554E] inline-flex items-center gap-1.5">
+                    <ArrowLeft className="w-3.5 h-3.5 text-[#870B0B]" />
+                    Catégorie précédente
+                  </span>
+                  <p className="font-display text-2xl font-semibold text-[#1E1B18] group-hover:text-[#870B0B] mt-1">
+                    {prevRoom.title}
+                  </p>
+                </div>
+              </Link>
+            ) : (
+              <div />
+            )}
+
+            {nextRoom ? (
+              <Link
+                to={`/chambres/${nextRoom.slug}`}
+                className="bg-white border border-black/10 p-6 flex items-center justify-end text-right gap-4 hover:border-[#870B0B] transition-colors group"
+              >
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C554E] inline-flex items-center gap-1.5">
+                    Catégorie suivante
+                    <ArrowRight className="w-3.5 h-3.5 text-[#870B0B]" />
+                  </span>
+                  <p className="font-display text-2xl font-semibold text-[#1E1B18] group-hover:text-[#870B0B] mt-1">
+                    {nextRoom.title}
+                  </p>
+                </div>
+              </Link>
+            ) : null}
+          </div>
+        )}
       </div>
 
       {/* Lightbox Multi-photos */}
@@ -282,13 +368,13 @@ export function RoomDetailPage() {
             role="dialog"
             aria-modal="true"
             aria-label={room.title}
-            className="fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-3 sm:p-8"
           >
             <button
               type="button"
               onClick={() => setLightboxOpen(false)}
               aria-label="Fermer l’aperçu"
-              className="absolute top-4 right-4 p-2.5 bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+              className="absolute top-3 right-3 sm:top-5 sm:right-5 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/10 text-white hover:bg-white/20 cursor-pointer z-10"
             >
               <X className="w-5 h-5" />
             </button>
@@ -301,7 +387,7 @@ export function RoomDetailPage() {
                     setSelectedIdx((selectedIdx - 1 + photos.length) % photos.length)
                   }
                   aria-label="Photo précédente"
-                  className="absolute left-3 sm:left-6 p-3 bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+                  className="hidden sm:flex items-center justify-center absolute left-4 lg:left-6 min-w-[44px] min-h-[44px] bg-white/10 text-white hover:bg-white/20 cursor-pointer"
                 >
                   <ChevronLeft className="w-6 h-6" />
                 </button>
@@ -309,31 +395,69 @@ export function RoomDetailPage() {
                   type="button"
                   onClick={() => setSelectedIdx((selectedIdx + 1) % photos.length)}
                   aria-label="Photo suivante"
-                  className="absolute right-3 sm:right-6 p-3 bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+                  className="hidden sm:flex items-center justify-center absolute right-4 lg:right-6 min-w-[44px] min-h-[44px] bg-white/10 text-white hover:bg-white/20 cursor-pointer"
                 >
                   <ChevronRight className="w-6 h-6" />
                 </button>
               </>
             )}
 
-            <div className="max-w-4xl w-full bg-[#1A1715] border border-white/15 p-4">
+            <div
+              onTouchStart={(e) => {
+                touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null || photos.length <= 1) return;
+                const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+                touchStartX.current = null;
+                if (Math.abs(delta) < 40) return;
+                if (delta < 0) {
+                  setSelectedIdx((selectedIdx + 1) % photos.length);
+                } else {
+                  setSelectedIdx((selectedIdx - 1 + photos.length) % photos.length);
+                }
+              }}
+              className="max-w-4xl w-full bg-[#14110F] border border-white/15 p-3 sm:p-4 max-h-[92dvh] flex flex-col"
+            >
               <img
                 src={activePhoto}
                 alt={`${room.title} — vue ${selectedIdx + 1}`}
                 referrerPolicy="no-referrer"
-                className="w-full max-h-[74vh] object-contain mx-auto"
+                className="w-full max-h-[62dvh] sm:max-h-[74vh] object-contain mx-auto"
               />
-              <div className="pt-3 flex items-center justify-between gap-3 text-xs text-white/80">
+              <div className="pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-white/80">
                 <div>
                   <span className="font-bold text-white">{room.title}</span>
                   {isRoomDemo && (
                     <span className="ml-2 text-[#DE9433]">· {DEMO_ROOM_TAG}</span>
                   )}
                 </div>
-                <span className="tabular-nums">
+                <span className="tabular-nums shrink-0">
                   {selectedIdx + 1} / {photos.length}
                 </span>
               </div>
+              {photos.length > 1 && (
+                <div className="sm:hidden flex items-center justify-between gap-2 pt-3 mt-3 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedIdx((selectedIdx - 1 + photos.length) % photos.length)
+                    }
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-white/10 text-white text-xs font-semibold cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    Précédente
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIdx((selectedIdx + 1) % photos.length)}
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-white/10 text-white text-xs font-semibold cursor-pointer"
+                  >
+                    Suivante
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
             </div>
           </motion.div>
         )}
