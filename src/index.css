@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-burgundy: #870B0B;
+  --color-burgundy-deep: #620606;
+  --color-gold: #DE9433;
+  --color-ivory: #FAF7F2;
+  --color-stone-warm: #EFEAE1;
+  --color-charcoal: #1E1B18;
+  --color-stone-muted: #5C554E;
+}
+
+:root {
+  --brand-burgundy: #870B0B;
+  --brand-burgundy-dark: #620606;
+  --brand-gold: #DE9433;
+  --brand-gold-soft: #F5E6CF;
+  --surface-ivory: #FAF7F2;
+  --surface-paper: #FFFFFF;
+  --surface-stone: #EFEAE1;
+  --ink-charcoal: #1E1B18;
+  --ink-muted: #5C554E;
+  --border-hairline: rgba(30, 27, 24, 0.11);
+  --transition-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--surface-ivory);
+  color: var(--ink-charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Focus accessible */
+:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 2px;
+}
+
+/* Subtle architectural X motif background pattern */
+.motif-xaviera-subtle {
+  background-image: radial-gradient(circle at 1px 1px, rgba(135, 11, 11, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}

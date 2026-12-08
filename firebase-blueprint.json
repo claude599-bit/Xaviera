@@ -1,0 +1,532 @@
+{
+  "entities": {
+    "HotelSettings": {
+      "title": "HotelSettings",
+      "description": "Configuration officielle et paramètres publiés de Xaviera Hôtel.",
+      "type": "object",
+      "properties": {
+        "hotelName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "addressLine": { "type": "string", "maxLength": 250 },
+        "addressConfirmed": { "type": "boolean" },
+        "classificationStars": { "type": "number" },
+        "classificationConfirmed": { "type": "boolean" },
+        "phonePrimary": { "type": "string", "maxLength": 40 },
+        "phonePrimaryConfirmed": { "type": "boolean" },
+        "phoneSecondary": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "whatsappConfirmed": { "type": "boolean" },
+        "emailReservation": { "type": "string", "maxLength": 120 },
+        "emailConfirmed": { "type": "boolean" },
+        "receptionHours": { "type": "string", "maxLength": 160 },
+        "mapsUrl": { "type": "string", "maxLength": 500 },
+        "mapsEmbedUrl": { "type": "string", "maxLength": 500 },
+        "eventsModuleEnabled": { "type": "boolean" },
+        "offersModuleEnabled": { "type": "boolean" },
+        "testimonialsModuleEnabled": { "type": "boolean" },
+        "englishEnabled": { "type": "boolean" },
+        "demoModeEnabled": { "type": "boolean" },
+        "demoSeededAt": { "type": "string", "maxLength": 40 },
+        "editorialTagline": { "type": "string", "maxLength": 160 },
+        "maxRoomsPerRequest": { "type": "number" },
+        "maxGuestsPerRequest": { "type": "number" },
+        "socialInstagram": { "type": "string", "maxLength": 250 },
+        "socialFacebook": { "type": "string", "maxLength": 250 },
+        "socialLinkedin": { "type": "string", "maxLength": 250 },
+        "analyticsMeasurementId": { "type": "string", "maxLength": 60 },
+        "metaPixelId": { "type": "string", "maxLength": 60 },
+        "heroMediaUrl": { "type": "string", "maxLength": 500 },
+        "heroMediaType": { "type": "string", "enum": ["none", "image", "video"] },
+        "heroTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "heroSubtitle": { "type": "string", "maxLength": 320 },
+        "retentionDays": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "hotelName",
+        "district",
+        "city",
+        "country",
+        "addressConfirmed",
+        "classificationConfirmed",
+        "phonePrimaryConfirmed",
+        "whatsappConfirmed",
+        "emailConfirmed",
+        "eventsModuleEnabled",
+        "offersModuleEnabled",
+        "testimonialsModuleEnabled",
+        "englishEnabled",
+        "maxRoomsPerRequest",
+        "maxGuestsPerRequest",
+        "heroMediaType",
+        "heroTitle",
+        "retentionDays",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "Compte personnel autorisé pour l'administration de Xaviera Hôtel.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "manager", "reception", "marketing", "viewer"] },
+        "active": { "type": "boolean" },
+        "inviteId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "invitedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Invitation contrôlée par un Super Administrateur pour l'accès au back-office.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "manager", "reception", "marketing", "viewer"] },
+        "active": { "type": "boolean" },
+        "claimedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["email", "displayName", "role", "active", "createdAt", "updatedAt", "createdBy"]
+    },
+    "RoomCategory": {
+      "title": "RoomCategory",
+      "description": "Catégorie d'hébergement validée et gérée via le CMS.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "shortDescription": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "capacityAdults": { "type": "number" },
+        "capacityChildren": { "type": "number" },
+        "surfaceSqm": { "type": "number" },
+        "bedType": { "type": "string", "maxLength": 120 },
+        "amenities": { "type": "array", "maxLength": 20 },
+        "conditions": { "type": "string", "maxLength": 1200 },
+        "priceIndicative": { "type": "string", "maxLength": 80 },
+        "priceCurrency": { "type": "string", "maxLength": 12 },
+        "coverImageUrl": { "type": "string", "maxLength": 500 },
+        "galleryUrls": { "type": "array", "maxLength": 12 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "slug",
+        "title",
+        "shortDescription",
+        "description",
+        "capacityAdults",
+        "capacityChildren",
+        "amenities",
+        "published",
+        "sortOrder",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Prestation ou espace hôtelier publié après validation par la direction.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "category": { "type": "string", "enum": ["restauration", "bar", "piscine", "bien_etre", "transfert", "affaires", "autre"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "shortDescription": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "iconName": { "type": "string", "maxLength": 60 },
+        "hours": { "type": "string", "maxLength": 160 },
+        "conditions": { "type": "string", "maxLength": 1000 },
+        "priceInfo": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "slug",
+        "category",
+        "title",
+        "shortDescription",
+        "description",
+        "published",
+        "sortOrder",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "EventSpace": {
+      "title": "EventSpace",
+      "description": "Espace événementiel confirmé par l'établissement.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "capacityTheater": { "type": "number" },
+        "capacityBanquet": { "type": "number" },
+        "capacityUShape": { "type": "number" },
+        "surfaceSqm": { "type": "number" },
+        "equipment": { "type": "array", "maxLength": 20 },
+        "conditions": { "type": "string", "maxLength": 1200 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["slug", "title", "description", "published", "sortOrder", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "OfferItem": {
+      "title": "OfferItem",
+      "description": "Offre, forfait ou article éditorial du journal.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "kind": { "type": "string", "enum": ["offer", "news"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "body": { "type": "string", "maxLength": 8000 },
+        "conditions": { "type": "string", "maxLength": 2000 },
+        "validFrom": { "type": "string", "maxLength": 30 },
+        "validUntil": { "type": "string", "maxLength": 30 },
+        "publishedAt": { "type": "string", "maxLength": 30 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["slug", "title", "summary", "published", "sortOrder", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Photographie ou vidéo authentique classée par catégorie.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["facade", "accueil", "chambres", "restauration", "espaces", "evenements"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "altText": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["category", "title", "altText", "mediaType", "mediaUrl", "published", "sortOrder", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "PageContent": {
+      "title": "PageContent",
+      "description": "Contenu éditorial et métadonnées SEO d'une page publique.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 320 },
+        "body": { "type": "string", "maxLength": 12000 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "published": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["slug", "title", "body", "published", "updatedAt", "updatedBy"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Question fréquente validée selon les règles internes de l'hôtel.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "question": { "type": "string", "minLength": 4, "maxLength": 280 },
+        "answer": { "type": "string", "minLength": 4, "maxLength": 2500 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["category", "question", "answer", "published", "sortOrder", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "TestimonialItem": {
+      "title": "TestimonialItem",
+      "description": "Témoignage vérifié et autorisé par le client et la direction.",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "authorContext": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "stayDate": { "type": "string", "maxLength": 40 },
+        "verifiedByManagement": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["authorName", "quote", "verifiedByManagement", "published", "sortOrder", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "ReservationRequest": {
+      "title": "ReservationRequest",
+      "description": "Demande de réservation soumise par un visiteur et traitée par la réception.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "minLength": 10, "maxLength": 24, "pattern": "^XAV-[0-9]{4}-[A-Z0-9]{6}$" },
+        "checkIn": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "checkOut": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "adults": { "type": "number" },
+        "children": { "type": "number" },
+        "roomsCount": { "type": "number" },
+        "roomCategorySlug": { "type": "string", "maxLength": 100 },
+        "roomCategoryTitle": { "type": "string", "maxLength": 140 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "country": { "type": "string", "maxLength": 80 },
+        "preferredContact": { "type": "string", "enum": ["email", "telephone", "whatsapp"] },
+        "specialRequests": { "type": "string", "maxLength": 1500 },
+        "privacyAccepted": { "type": "boolean" },
+        "source": { "type": "string", "maxLength": 60 },
+        "status": {
+          "type": "string",
+          "enum": ["nouvelle", "en_traitement", "infos_requises", "option_proposee", "confirmee", "refusee", "annulee", "terminee"]
+        },
+        "internalNotes": { "type": "string", "maxLength": 3000 },
+        "assignedToUid": { "type": "string", "maxLength": 128 },
+        "assignedToName": { "type": "string", "maxLength": 120 },
+        "quotedPrice": { "type": "string", "maxLength": 100 },
+        "responseSummary": { "type": "string", "maxLength": 1500 },
+        "firstRespondedAt": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "referenceCode",
+        "checkIn",
+        "checkOut",
+        "adults",
+        "children",
+        "roomsCount",
+        "fullName",
+        "phone",
+        "email",
+        "preferredContact",
+        "privacyAccepted",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReservationHistory": {
+      "title": "ReservationHistory",
+      "description": "Journal immuable des transitions de statut d'une demande de réservation.",
+      "type": "object",
+      "properties": {
+        "fromStatus": { "type": "string", "maxLength": 40 },
+        "toStatus": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "changedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "changedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromStatus", "toStatus", "changedByUid", "changedByName", "createdAt"]
+    },
+    "EventRequest": {
+      "title": "EventRequest",
+      "description": "Demande de devis événementiel reçue en prospect.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "minLength": 10, "maxLength": 24, "pattern": "^EVT-[0-9]{4}-[A-Z0-9]{6}$" },
+        "eventType": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "eventDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "timeSlot": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "attendeesCount": { "type": "number" },
+        "roomLayout": { "type": "string", "maxLength": 100 },
+        "cateringNeeds": { "type": "string", "maxLength": 500 },
+        "technicalNeeds": { "type": "string", "maxLength": 500 },
+        "indicativeBudget": { "type": "string", "maxLength": 120 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "attachmentNote": { "type": "string", "maxLength": 500 },
+        "privacyAccepted": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["nouvelle", "en_etude", "devis_preparation", "devis_envoye", "acceptee", "refusee", "cloturee"]
+        },
+        "internalNotes": { "type": "string", "maxLength": 3000 },
+        "assignedToUid": { "type": "string", "maxLength": 128 },
+        "assignedToName": { "type": "string", "maxLength": 120 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "referenceCode",
+        "eventType",
+        "eventDate",
+        "timeSlot",
+        "attendeesCount",
+        "fullName",
+        "phone",
+        "email",
+        "privacyAccepted",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EventHistory": {
+      "title": "EventHistory",
+      "description": "Journal immuable des changements de statut d'un devis événementiel.",
+      "type": "object",
+      "properties": {
+        "fromStatus": { "type": "string", "maxLength": 40 },
+        "toStatus": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "changedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "changedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromStatus", "toStatus", "changedByUid", "changedByName", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Notification interne non nominative pour alerter la réception d'une nouvelle demande.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["reservation_created", "event_created"] },
+        "referenceCode": { "type": "string", "minLength": 8, "maxLength": 24 },
+        "relatedCollection": { "type": "string", "enum": ["reservationRequests", "eventRequests"] },
+        "relatedId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "referenceCode", "relatedCollection", "relatedId", "title", "read", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Journal d'audit des actions critiques effectuées par le personnel.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "targetCollection": { "type": "string", "maxLength": 80 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorRole", "action", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/hotelSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/HotelSettings" },
+      "description": "Configuration générale de Xaviera Hôtel (document 'main')."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Comptes personnel et rôles RBAC."
+    },
+    "/staffInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Invitations contrôlées par le Super Administrateur."
+    },
+    "/roomCategories/{roomId}": {
+      "schema": { "$ref": "#/entities/RoomCategory" },
+      "description": "Catégories de chambres publiables."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Services et prestations activables."
+    },
+    "/eventSpaces/{spaceId}": {
+      "schema": { "$ref": "#/entities/EventSpace" },
+      "description": "Espaces événementiels confirmés."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/OfferItem" },
+      "description": "Offres et actualités datées."
+    },
+    "/galleryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Galerie photos et vidéos classée par catégorie."
+    },
+    "/pages/{pageSlug}": {
+      "schema": { "$ref": "#/entities/PageContent" },
+      "description": "Contenus éditoriaux et SEO des pages."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Questions fréquentes administrables."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/TestimonialItem" },
+      "description": "Témoignages vérifiés par la direction."
+    },
+    "/reservationRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ReservationRequest" },
+      "description": "Demandes de réservation (PII strictement restreinte au personnel autorisé)."
+    },
+    "/reservationRequests/{requestId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/ReservationHistory" },
+      "description": "Historique des changements de statut d'une demande de réservation."
+    },
+    "/eventRequests/{eventId}": {
+      "schema": { "$ref": "#/entities/EventRequest" },
+      "description": "Demandes de devis événementiel (PII restreinte au personnel autorisé)."
+    },
+    "/eventRequests/{eventId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/EventHistory" },
+      "description": "Historique des changements de statut d'une demande événementielle."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Notifications internes de réception sans données personnelles."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Journal d'audit immuable des opérations administratives."
+    }
+  }
+}

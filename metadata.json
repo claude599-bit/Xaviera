@@ -1,0 +1,6 @@
+{
+  "name": "Xaviera Hôtel — Tropicana, Yaoundé",
+  "description": "Plateforme digitale officielle de Xaviera Hôtel à Tropicana, Yaoundé : découverte de l'établissement, catégories d'hébergement validées, services, galerie authentique, demandes de réservation et back-office d'administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
